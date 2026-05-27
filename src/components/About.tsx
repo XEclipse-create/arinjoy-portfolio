@@ -1,6 +1,8 @@
 import { useRef } from "react";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { site } from "../data/site";
+import { LAYOUT } from "../lib/breakpoints";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 import { Portrait } from "./Portrait";
 import { ScrambleText } from "./ScrambleText";
 import { DragSkills } from "./DragSkills";
@@ -8,6 +10,7 @@ import "./About.css";
 
 export function About() {
   const ref = useRef<HTMLElement>(null);
+  const reduceMotion = useMediaQuery(LAYOUT.belowLaptop);
   const inView = useInView(ref, { once: true, margin: "-15%" });
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -17,7 +20,10 @@ export function About() {
 
   return (
     <section ref={ref} className="about" id="about">
-      <motion.div className="about__grid" style={{ rotate }}>
+      <motion.div
+        className="about__grid"
+        style={reduceMotion ? undefined : { rotate }}
+      >
         <motion.div
           className="about__visual"
           initial={{ opacity: 0, x: -40 }}

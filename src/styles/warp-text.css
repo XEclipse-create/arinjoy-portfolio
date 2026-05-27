@@ -1,20 +1,7 @@
-/* Continuous warp on typography — driven by --warp-* on :root */
+/* Warp typography — main section headings only; desktop via data-warp-effects */
 
-.page .display,
-.page h1,
-.page h2,
-.page h3,
-.page .body,
-.page .label,
-.page .work-card__name,
-.page .work-card__desc,
-.page .about__quote,
-.page .exp__role,
-.page .contact__email,
-.page .footer__name,
-.page .nav__link,
-.page .nav__overlay-link,
-.page .lab__title {
+html[data-warp-effects="on"] .page main h1,
+html[data-warp-effects="on"] .page main h2 {
   transition:
     transform 0.2s ease,
     letter-spacing 0.2s ease,
@@ -24,18 +11,15 @@
   letter-spacing: var(--warp-tracking, 0em);
 }
 
-html.warp-text-mid .page .display,
-html.warp-text-mid .page h1,
-html.warp-text-mid .page h2 {
+html[data-warp-effects="on"].warp-text-mid .page main h1,
+html[data-warp-effects="on"].warp-text-mid .page main h2 {
   text-shadow:
     calc(var(--warp-split, 0px) * 0.5) 0 var(--accent-m),
     calc(var(--warp-split, 0px) * -0.5) 0 var(--accent-c);
 }
 
-html.warp-text-high .page .display,
-html.warp-text-high .page h1,
-html.warp-text-high .page h2,
-html.warp-text-high .page h3 {
+html[data-warp-effects="on"].warp-text-high .page main h1,
+html[data-warp-effects="on"].warp-text-high .page main h2 {
   filter: blur(var(--warp-blur, 0px)) contrast(1.08);
   text-shadow:
     var(--warp-split, 0px) 0 var(--accent-m),
@@ -43,37 +27,20 @@ html.warp-text-high .page h3 {
   animation: text-warp-drift 3s ease-in-out infinite;
 }
 
-html.warp-text-high .page .body,
-html.warp-text-high .page .label,
-html.warp-text-high .page .mono {
-  filter: blur(calc(var(--warp-blur, 0px) * 0.5));
-  animation: text-warp-drift 4s ease-in-out infinite reverse;
-}
-
 @keyframes text-warp-drift {
   0%,
   100% {
-    transform: skewX(var(--warp-skew, 0deg)) translateX(0);
+    transform: skewX(var(--warp-skew, 0deg)) scaleX(var(--warp-scale, 1))
+      translateX(0);
   }
   50% {
-    transform: skewX(calc(var(--warp-skew, 0deg) * -1)) translateX(1px);
+    transform: skewX(calc(var(--warp-skew, 0deg) * -1))
+      scaleX(var(--warp-scale, 1)) translateX(1px);
   }
 }
 
-/* Pulse glitch — all readable text */
-html.glitch-active .page .display,
-html.glitch-active .page h1,
-html.glitch-active .page h2,
-html.glitch-active .page h3,
-html.glitch-active .page .body,
-html.glitch-active .page .label,
-html.glitch-active .page .mono,
-html.glitch-active .page blockquote,
-html.glitch-active .page .work-card__name,
-html.glitch-active .page .contact__email,
-html.glitch-active .page .nav__link,
-html.glitch-active .page .nav__overlay-link,
-html.glitch-active .page .footer__name {
+html[data-warp-effects="on"].glitch-active .page main h1,
+html[data-warp-effects="on"].glitch-active .page main h2 {
   animation: text-glitch-burst 0.55s steps(3) forwards;
 }
 
@@ -103,7 +70,8 @@ html.glitch-active .page .footer__name {
     filter: invert(0.05);
   }
   100% {
-    transform: skewX(var(--warp-skew, 0deg)) translate(0);
+    transform: skewX(var(--warp-skew, 0deg)) scaleX(var(--warp-scale, 1))
+      translate(0);
     text-shadow:
       var(--warp-split, 0px) 0 var(--accent-m),
       calc(var(--warp-split, 0px) * -1) 0 var(--accent-c);
@@ -113,15 +81,61 @@ html.glitch-active .page .footer__name {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.warp-text-high .page .display,
-  html.warp-text-high .page h1,
-  html.warp-text-high .page h2,
-  html.warp-text-high .page .body,
-  html.warp-text-high .page .label,
-  html.glitch-active .page * {
+  html[data-warp-effects="on"].warp-text-high .page main h1,
+  html[data-warp-effects="on"].warp-text-high .page main h2,
+  html[data-warp-effects="on"].glitch-active .page main h1,
+  html[data-warp-effects="on"].glitch-active .page main h2 {
     animation: none !important;
     transform: none !important;
     text-shadow: none !important;
+    filter: none !important;
+  }
+}
+
+/* Mobile + tablet: strip warp skew/drift from typography & chrome (not motion wrappers) */
+@media (max-width: 1023px) {
+  html .page .display,
+  html .page h1,
+  html .page h2,
+  html .page h3,
+  html .page .body,
+  html .page .label,
+  html .page .mono,
+  html .page blockquote,
+  html .page .work-card__name,
+  html .page .work-card__desc,
+  html .page .about__quote,
+  html .page .about__stat-num,
+  html .page .exp__role,
+  html .page .contact__email,
+  html .page .footer__name,
+  html .page .nav__link,
+  html .page .nav__overlay-link,
+  html .page .nav__burger,
+  html .page .nav__logo,
+  html .page .lab__title,
+  html .page .vcard__name,
+  html .page main h1,
+  html .page main h2 {
+    transform: none !important;
+    letter-spacing: inherit !important;
+    animation: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+    transition: none !important;
+  }
+
+  html .page__content,
+  html .page__content.warp-high,
+  html .work-section__viewport {
+    animation: none !important;
+    filter: none !important;
+  }
+
+  .nav,
+  .sound-toggle,
+  .warp-controls {
+    transform: none !important;
     filter: none !important;
   }
 }

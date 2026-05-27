@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { site } from "../data/site";
+import { LAYOUT } from "../lib/breakpoints";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import "./Navigation.css";
 
@@ -16,7 +18,17 @@ const links = [
 export function Navigation() {
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const isMobile = useMediaQuery("(max-width: 899px)");
+  const [mounted, setMounted] = useState(false);
+  const isMobile = useMediaQuery(LAYOUT.mobileNav);
+
+  useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    if (!menuOpen) {
+      document.body.style.overflow = "";
+    }
+  }, [menuOpen]);
+
   useEffect(() => {
     if (isMobile) return;
     const onScroll = () =>
@@ -27,57 +39,70 @@ export function Navigation() {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
+    document.body.classList.toggle("nav-open", menuOpen);
     return () => {
       document.body.style.overflow = "";
+      document.body.classList.remove("nav-open");
     };
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
+  const navClass = `nav site-chrome ${!isMobile && hidden ? "nav--hidden" : ""}`;
 
-  return (
+  const navInner = (
     <>
-      <motion.header
-        className={`nav ${!isMobile && hidden ? "nav--hidden" : ""}`}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.8, duration: 0.6 }}
-      >
-        <a href="#top" className="nav__logo mono" onClick={closeMenu}>
-          AB
+      <a href="#top" className="nav__logo mono" onClick={closeMenu}>
+        AB
+      </a>
+
+      {!isMobile && (
+        <nav className="nav__links" aria-label="Primary">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} className="nav__link">
+              <span className="nav__num mono">{l.num}</span>
+              <span className="nav__label">{l.label}</span>
+            </a>
+          ))}
+        </nav>
+      )}
+
+      {isMobile ? (
+        <button
+          type="button"
+          className="nav__burger mono"
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          onClick={() => setMenuOpen((o) => !o)}
+        >
+          {menuOpen ? "Close" : "Menu"}
+        </button>
+      ) : (
+        <a href={`mailto:${site.email}`} className="nav__cta mono link-hover">
+          Let&apos;s talk
         </a>
+      )}
+    </>
+  );
 
-        {!isMobile && (
-          <nav className="nav__links" aria-label="Primary">
-            {links.map((l) => (
-              <a key={l.href} href={l.href} className="nav__link">
-                <span className="nav__num mono">{l.num}</span>
-                <span className="nav__label">{l.label}</span>
-              </a>
-            ))}
-          </nav>
-        )}
-
-        {isMobile ? (
-          <button
-            type="button"
-            className="nav__burger mono"
-            aria-expanded={menuOpen}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMenuOpen((o) => !o)}
-          >
-            {menuOpen ? "Close" : "Menu"}
-          </button>
-        ) : (
-          <a href={`mailto:${site.email}`} className="nav__cta mono link-hover">
-            Let&apos;s talk
-          </a>
-        )}
-      </motion.header>
+  const chrome = (
+    <>
+      {isMobile ? (
+        <header className={navClass}>{navInner}</header>
+      ) : (
+        <motion.header
+          className={navClass}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.8, duration: 0.6 }}
+        >
+          {navInner}
+        </motion.header>
+      )}
 
       <AnimatePresence>
         {isMobile && menuOpen && (
           <motion.div
-            className="nav__overlay"
+            className="nav__overlay site-chrome"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -111,4 +136,7 @@ export function Navigation() {
       </AnimatePresence>
     </>
   );
+
+  if (!mounted) return null;
+  return createPortal(chrome, document.body);
 }

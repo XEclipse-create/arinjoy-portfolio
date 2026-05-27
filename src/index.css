@@ -23,8 +23,10 @@
   --mono: "JetBrains Mono", monospace;
   --warp: 0.35;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --pad: clamp(1.5rem, 5vw, 4rem);
-  --max: 1440px;
+  --layout-pad-inline: clamp(1.25rem, 5vw, 4rem);
+  --layout-max: 1440px;
+  --pad: var(--layout-pad-inline);
+  --max: var(--layout-max);
 }
 
 html {
@@ -46,6 +48,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   overflow-x: hidden;
+  overflow-y: auto;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -59,7 +62,7 @@ body {
   }
 }
 
-.page__content.warp-high {
+html[data-warp-effects="on"] .page__content.warp-high {
   animation: warp-hue 8s linear infinite;
 }
 

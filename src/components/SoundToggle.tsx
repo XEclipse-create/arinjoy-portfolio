@@ -14,7 +14,7 @@ export function SoundToggle() {
   return createPortal(
     <button
       type="button"
-      className={`sound-toggle mono ${enabled ? "sound-toggle--on" : ""}`}
+      className={`sound-toggle site-chrome mono ${enabled ? "sound-toggle--on" : ""}`}
       onClick={toggle}
       aria-pressed={enabled}
       aria-label={enabled ? "Turn ambient music off" : "Turn ambient music on"}

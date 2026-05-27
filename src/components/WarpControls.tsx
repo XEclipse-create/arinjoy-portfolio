@@ -4,15 +4,15 @@ import { useWarp } from "../context/WarpContext";
 import "./WarpControls.css";
 
 export function WarpControls() {
-  const { intensity, setIntensity, glitchPulse } = useWarp();
+  const { intensity, setIntensity, glitchPulse, effectsEnabled } = useWarp();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
 
-  if (!mounted) return null;
+  if (!mounted || !effectsEnabled) return null;
 
   return createPortal(
-    <div className="warp-controls">
+    <div className="warp-controls site-chrome">
       <span className="warp-controls__label mono">Reality warp</span>
       <input
         type="range"

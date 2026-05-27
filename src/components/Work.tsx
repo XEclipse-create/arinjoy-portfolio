@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { projects } from "../data/projects";
 import { TiltCard } from "./TiltCard";
 import { ScrambleText } from "./ScrambleText";
+import { LAYOUT } from "../lib/breakpoints";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import "./Work.css";
 
@@ -43,7 +44,7 @@ function ProjectCard({ p, i }: { p: (typeof projects)[0]; i: number }) {
 
 export function Work() {
   const sectionRef = useRef<HTMLElement>(null);
-  const isMobile = useMediaQuery("(max-width: 768px)");
+  const isMobile = useMediaQuery(LAYOUT.belowLaptop);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,

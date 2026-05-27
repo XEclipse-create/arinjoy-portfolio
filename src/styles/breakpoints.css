@@ -1,0 +1,74 @@
+/**
+ * Chrome DevTools responsive presets (Device Toolbar)
+ *
+ * | Preset   | Width | CSS variable      | html[data-bp] |
+ * |----------|-------|-------------------|---------------|
+ * | Mobile S | 320px | --bp-mobile-s     | mobile-s      |
+ * | Mobile M | 375px | --bp-mobile-m     | mobile-m      |
+ * | Mobile L | 425px | --bp-mobile-l     | mobile-l      |
+ * | Tablet   | 768px | --bp-tablet       | tablet        |
+ * | Laptop   | 1024px| --bp-laptop       | laptop        |
+ * | Laptop L | 1440px| --bp-laptop-l     | laptop-l      |
+ * | 4K       | 2560px| --bp-4k           | 4k            |
+ *
+ * JS: src/lib/breakpoints.ts · hook: useBreakpoint()
+ */
+
+:root {
+  --bp-mobile-s: 320px;
+  --bp-mobile-m: 375px;
+  --bp-mobile-l: 425px;
+  --bp-tablet: 768px;
+  --bp-laptop: 1024px;
+  --bp-laptop-l: 1440px;
+  --bp-4k: 2560px;
+}
+
+/* ── Mobile S (320+) ───────────────────────────────────────── */
+@media (min-width: 320px) {
+  :root {
+    --layout-pad-inline: clamp(1.25rem, 4vw, 1.5rem);
+  }
+}
+
+/* ── Mobile M (375+) ───────────────────────────────────────── */
+@media (min-width: 375px) {
+  :root {
+    --layout-pad-inline: clamp(1.5rem, 5vw, 2rem);
+  }
+}
+
+/* ── Mobile L (425+) ───────────────────────────────────────── */
+@media (min-width: 425px) {
+  :root {
+    --layout-pad-inline: clamp(1.5rem, 5vw, 2.25rem);
+  }
+}
+
+/* ── Tablet (768+) ─────────────────────────────────────────── */
+@media (min-width: 768px) {
+  :root {
+    --layout-pad-inline: clamp(2rem, 4vw, 3rem);
+  }
+}
+
+/* ── Laptop (1024+) ────────────────────────────────────────── */
+@media (min-width: 1024px) {
+  :root {
+    --layout-pad-inline: clamp(2.5rem, 5vw, 4rem);
+  }
+}
+
+/* ── Laptop L (1440+) ──────────────────────────────────────── */
+@media (min-width: 1440px) {
+  :root {
+    --layout-max: 1440px;
+  }
+}
+
+/* ── 4K (2560+) ─────────────────────────────────────────────── */
+@media (min-width: 2560px) {
+  :root {
+    --layout-max: 1600px;
+  }
+}

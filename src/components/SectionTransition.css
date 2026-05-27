@@ -30,7 +30,8 @@
   transform: rotate(-0.3deg) scale(1.005);
 }
 
-@media (max-width: 600px) {
+/* Below Mobile L (424px) */
+@media (max-width: 424px) {
   .section-transition__inner {
     margin-left: var(--page-padding);
     margin-right: var(--page-padding);

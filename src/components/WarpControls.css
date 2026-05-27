@@ -56,7 +56,8 @@
   color: var(--bg);
 }
 
-@media (min-width: 769px) {
+/* Tablet+ (768px) */
+@media (min-width: 768px) {
   .warp-controls {
     right: auto;
     max-width: min(360px, calc(100vw - 2 * var(--pad)));

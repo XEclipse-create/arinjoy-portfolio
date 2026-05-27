@@ -1,0 +1,40 @@
+/* Fixed chrome — menu, sound — stable on touch devices */
+
+.nav,
+.sound-toggle,
+.warp-controls {
+  transform: none;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+@media (max-width: 1023px) {
+  .nav,
+  .sound-toggle,
+  .warp-controls {
+    transform: none !important;
+    filter: none !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .nav {
+    transition-property: opacity !important;
+  }
+
+  .nav.nav--hidden {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+
+  .sound-toggle__waves span {
+    animation: none !important;
+    height: 6px !important;
+  }
+}
+
+body.nav-open .sound-toggle {
+  visibility: hidden;
+  pointer-events: none;
+}

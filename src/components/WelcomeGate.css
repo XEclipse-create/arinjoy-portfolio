@@ -205,7 +205,8 @@
   color: var(--accent-c);
 }
 
-@media (max-width: 600px) {
+/* Below Mobile L (424px) */
+@media (max-width: 424px) {
   .welcome__footer {
     flex-direction: column;
     align-items: flex-start;

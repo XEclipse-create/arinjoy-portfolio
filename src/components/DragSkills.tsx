@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { skills } from "../data/projects";
+import { LAYOUT } from "../lib/breakpoints";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import "./DragSkills.css";
 
@@ -16,7 +17,7 @@ type Bubble = {
 const COLORS = ["#ff2d6a", "#00f0ff", "#b8ff00", "#a855f7"];
 
 export function DragSkills() {
-  const isMobile = useMediaQuery("(max-width: 768px)");
+  const isMobile = useMediaQuery(LAYOUT.phone);
   const bounds = useRef<HTMLDivElement>(null);
   const [bubbles, setBubbles] = useState<Bubble[]>([]);
   const dragId = useRef<string | null>(null);

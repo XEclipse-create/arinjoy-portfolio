@@ -18,6 +18,7 @@ import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { WarpControls } from "./components/WarpControls";
 import { SoundToggle } from "./components/SoundToggle";
+import { BreakpointSync } from "./components/BreakpointSync";
 import { useLenis } from "./hooks/useLenis";
 import { useMediaQuery } from "./hooks/useMediaQuery";
 import { useHoverSound } from "./hooks/useHoverSound";
@@ -27,6 +28,7 @@ import {
   needsCardOnboarding,
 } from "./lib/visitorStore";
 import { getSoundPref } from "./lib/soundPrefs";
+import { LAYOUT } from "./lib/breakpoints";
 import "./styles/warp-text.css";
 import "./components/Hero.css";
 
@@ -36,11 +38,20 @@ function PortfolioInner() {
   const returning = hasCustomCard();
   const [phase, setPhase] = useState<AppPhase>("loading");
   const { applyPref, setEnabled } = useSound();
-  const coarse = useMediaQuery("(pointer: coarse)");
+  const belowLaptop = useMediaQuery(LAYOUT.belowLaptop);
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const inPortfolio = phase === "portfolio";
-  useLenis(inPortfolio && !coarse && !reducedMotion);
+  const useSmoothScroll = inPortfolio && !belowLaptop && !reducedMotion;
+  useLenis(useSmoothScroll);
   useHoverSound(inPortfolio);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle(
+      "native-scroll",
+      inPortfolio && belowLaptop
+    );
+    return () => document.documentElement.classList.remove("native-scroll");
+  }, [inPortfolio, belowLaptop]);
 
   const restoreSoundPref = useCallback(() => {
     const pref = getSoundPref();
@@ -91,6 +102,7 @@ function PortfolioInner() {
 
   return (
     <>
+      <BreakpointSync />
       <CustomCursor />
       <AmbientCanvas />
       <div className="grain" aria-hidden />

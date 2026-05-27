@@ -1,9 +1,19 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 
+function clearLenisArtifacts() {
+  const root = document.documentElement;
+  root.classList.remove("lenis", "lenis-smooth", "lenis-stopped");
+  root.style.removeProperty("overflow");
+  document.body.style.removeProperty("overflow");
+}
+
 export function useLenis(enabled = true) {
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled) {
+      clearLenisArtifacts();
+      return;
+    }
 
     document.documentElement.classList.add("lenis", "lenis-smooth");
 
@@ -11,7 +21,7 @@ export function useLenis(enabled = true) {
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.5,
+      syncTouch: false,
     });
 
     let frame: number;
@@ -24,7 +34,7 @@ export function useLenis(enabled = true) {
     return () => {
       cancelAnimationFrame(frame);
       lenis.destroy();
-      document.documentElement.classList.remove("lenis", "lenis-smooth");
+      clearLenisArtifacts();
     };
   }, [enabled]);
 }

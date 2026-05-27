@@ -2,7 +2,7 @@
   position: fixed;
   top: max(1rem, env(safe-area-inset-top));
   right: max(var(--pad), env(safe-area-inset-right));
-  z-index: 2147483645;
+  z-index: 910;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -65,7 +65,8 @@
   }
 }
 
-@media (max-width: 899px) {
+/* Below Laptop (1023px) */
+@media (max-width: 1023px) {
   .sound-toggle {
     top: max(4.5rem, calc(env(safe-area-inset-top) + 3.5rem));
   }

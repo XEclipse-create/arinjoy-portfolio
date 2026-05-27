@@ -214,7 +214,7 @@
   margin-bottom: 0.75rem;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .onboard__grid {
     grid-template-columns: 1fr;
   }
