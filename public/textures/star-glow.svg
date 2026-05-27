@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#00f0ff"/>
+      <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff2d6a" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#ff2d6a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <circle cx="32" cy="32" r="28" fill="url(#halo)" opacity="0.7"/>
+  <g filter="url(#glow)" fill="url(#core)">
+    <path d="M32 6 L35 24 L54 18 L38 32 L54 46 L35 40 L32 58 L29 40 L10 46 L26 32 L10 18 L29 24 Z"/>
+  </g>
+  <circle cx="32" cy="32" r="4" fill="#fff"/>
+</svg>

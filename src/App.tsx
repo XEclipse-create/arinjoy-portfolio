@@ -1,0 +1,160 @@
+import { useCallback, useEffect, useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import { WarpProvider } from "./context/WarpContext";
+import { SoundProvider, useSound } from "./context/SoundContext";
+import { IntroLoader } from "./components/IntroLoader";
+import { WelcomeGate } from "./components/WelcomeGate";
+import { VisitorOnboarding } from "./components/VisitorOnboarding";
+import { AmbientCanvas } from "./components/AmbientCanvas";
+import { CustomCursor } from "./components/CustomCursor";
+import { Navigation } from "./components/Navigation";
+import { Hero } from "./components/Hero";
+import { Work } from "./components/Work";
+import { About } from "./components/About";
+import { Lab } from "./components/Lab";
+import { VisitorGallery } from "./components/VisitorGallery";
+import { Experience } from "./components/Experience";
+import { Contact } from "./components/Contact";
+import { Footer } from "./components/Footer";
+import { WarpControls } from "./components/WarpControls";
+import { SoundToggle } from "./components/SoundToggle";
+import { useLenis } from "./hooks/useLenis";
+import { useMediaQuery } from "./hooks/useMediaQuery";
+import { useHoverSound } from "./hooks/useHoverSound";
+import {
+  ensureGuestCard,
+  hasCustomCard,
+  needsCardOnboarding,
+} from "./lib/visitorStore";
+import { getSoundPref } from "./lib/soundPrefs";
+import "./styles/warp-text.css";
+import "./components/Hero.css";
+
+type AppPhase = "loading" | "welcome" | "onboarding" | "portfolio";
+
+function PortfolioInner() {
+  const returning = hasCustomCard();
+  const [phase, setPhase] = useState<AppPhase>("loading");
+  const { applyPref, setEnabled } = useSound();
+  const coarse = useMediaQuery("(pointer: coarse)");
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const inPortfolio = phase === "portfolio";
+  useLenis(inPortfolio && !coarse && !reducedMotion);
+  useHoverSound(inPortfolio);
+
+  const restoreSoundPref = useCallback(() => {
+    const pref = getSoundPref();
+    if (pref) applyPref(pref);
+    else setEnabled(false);
+  }, [applyPref, setEnabled]);
+
+  const enterPortfolio = useCallback(() => {
+    restoreSoundPref();
+    setPhase("portfolio");
+  }, [restoreSoundPref]);
+
+  const finishLoading = useCallback(() => {
+    setPhase("welcome");
+  }, []);
+
+  useEffect(() => {
+    const openOnboarding = () => {
+      if (!needsCardOnboarding()) return;
+      setPhase("onboarding");
+    };
+    window.addEventListener("portfolio:open-onboarding", openOnboarding);
+    return () =>
+      window.removeEventListener("portfolio:open-onboarding", openOnboarding);
+  }, []);
+
+  const handleExplore = () => {
+    if (hasCustomCard()) {
+      enterPortfolio();
+      return;
+    }
+    setPhase("onboarding");
+  };
+
+  const handleSkipIntro = () => {
+    if (hasCustomCard()) {
+      enterPortfolio();
+      return;
+    }
+    ensureGuestCard();
+    enterPortfolio();
+  };
+
+  const handleSkipOnboarding = () => {
+    ensureGuestCard();
+    enterPortfolio();
+  };
+
+  return (
+    <>
+      <CustomCursor />
+      <AmbientCanvas />
+      <div className="grain" aria-hidden />
+
+      <AnimatePresence mode="wait">
+        {phase === "loading" && (
+          <IntroLoader
+            key="loader"
+            returning={returning}
+            onComplete={finishLoading}
+          />
+        )}
+        {phase === "welcome" && (
+          <WelcomeGate
+            key="welcome"
+            returning={hasCustomCard()}
+            onExplore={handleExplore}
+            onSkip={hasCustomCard() ? undefined : handleSkipIntro}
+          />
+        )}
+        {phase === "onboarding" && (
+          <VisitorOnboarding
+            key="onboard"
+            onComplete={enterPortfolio}
+            onSkip={handleSkipOnboarding}
+          />
+        )}
+      </AnimatePresence>
+
+      {inPortfolio && (
+        <>
+          <div className="page">
+            <Navigation />
+            <main className="page__content">
+              <Hero />
+              <Work />
+              <About />
+              <Lab />
+              <VisitorGallery />
+              <Experience />
+              <Contact />
+            </main>
+            <Footer />
+          </div>
+          <SoundToggle />
+          <WarpControls />
+        </>
+      )}
+    </>
+  );
+}
+
+function Portfolio() {
+  return <PortfolioInner />;
+}
+
+function App() {
+  return (
+    <SoundProvider>
+      <WarpProvider>
+        <Portfolio />
+      </WarpProvider>
+    </SoundProvider>
+  );
+}
+
+export default App;

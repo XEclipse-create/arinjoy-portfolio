@@ -1,0 +1,137 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--pad) + 4rem) var(--pad)
+    max(7rem, calc(var(--pad) + 5rem));
+}
+
+.hero__grid {
+  display: grid;
+  gap: 2rem;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .hero__grid {
+    grid-template-columns: 1fr min(42vw, 480px);
+    gap: 3rem;
+  }
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero__title {
+  font-size: clamp(3rem, 11vw, 7.5rem);
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  font-weight: 800;
+  line-height: 0.88;
+}
+
+.hero__line {
+  display: block;
+  overflow: hidden;
+}
+
+.hero__line-inner {
+  display: block;
+}
+
+.hero__line--accent {
+  color: var(--accent-c);
+  -webkit-text-stroke: 1px transparent;
+}
+
+.hero__desc {
+  max-width: 46ch;
+  margin-bottom: 2rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.hero__btn {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid var(--border-strong);
+  transition: transform 0.35s var(--ease-out), background 0.35s ease;
+}
+
+.hero__btn:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.hero__btn--primary {
+  background: var(--accent-m);
+  border-color: var(--accent-m);
+  color: var(--bg);
+}
+
+.hero__btn--ghost:hover {
+  background: rgba(0, 240, 255, 0.1);
+  border-color: var(--accent-c);
+  color: var(--accent-c);
+}
+
+.hero__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+
+.hero__scroll {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.hero__scroll-line {
+  display: block;
+  width: 1px;
+  height: 48px;
+  background: var(--accent-c);
+  transform-origin: top;
+}
+
+.hero__index {
+  font-size: 0.65rem;
+  color: var(--fg-muted);
+}
+
+.hero__visual {
+  position: relative;
+  z-index: 3;
+}
+
+@media (max-width: 959px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__visual {
+    order: -1;
+  }
+}

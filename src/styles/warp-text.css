@@ -1,0 +1,127 @@
+/* Continuous warp on typography — driven by --warp-* on :root */
+
+.page .display,
+.page h1,
+.page h2,
+.page h3,
+.page .body,
+.page .label,
+.page .work-card__name,
+.page .work-card__desc,
+.page .about__quote,
+.page .exp__role,
+.page .contact__email,
+.page .footer__name,
+.page .nav__link,
+.page .nav__overlay-link,
+.page .lab__title {
+  transition:
+    transform 0.2s ease,
+    letter-spacing 0.2s ease,
+    filter 0.25s ease,
+    text-shadow 0.2s ease;
+  transform: skewX(var(--warp-skew, 0deg)) scaleX(var(--warp-scale, 1));
+  letter-spacing: var(--warp-tracking, 0em);
+}
+
+html.warp-text-mid .page .display,
+html.warp-text-mid .page h1,
+html.warp-text-mid .page h2 {
+  text-shadow:
+    calc(var(--warp-split, 0px) * 0.5) 0 var(--accent-m),
+    calc(var(--warp-split, 0px) * -0.5) 0 var(--accent-c);
+}
+
+html.warp-text-high .page .display,
+html.warp-text-high .page h1,
+html.warp-text-high .page h2,
+html.warp-text-high .page h3 {
+  filter: blur(var(--warp-blur, 0px)) contrast(1.08);
+  text-shadow:
+    var(--warp-split, 0px) 0 var(--accent-m),
+    calc(var(--warp-split, 0px) * -1) 0 var(--accent-c);
+  animation: text-warp-drift 3s ease-in-out infinite;
+}
+
+html.warp-text-high .page .body,
+html.warp-text-high .page .label,
+html.warp-text-high .page .mono {
+  filter: blur(calc(var(--warp-blur, 0px) * 0.5));
+  animation: text-warp-drift 4s ease-in-out infinite reverse;
+}
+
+@keyframes text-warp-drift {
+  0%,
+  100% {
+    transform: skewX(var(--warp-skew, 0deg)) translateX(0);
+  }
+  50% {
+    transform: skewX(calc(var(--warp-skew, 0deg) * -1)) translateX(1px);
+  }
+}
+
+/* Pulse glitch — all readable text */
+html.glitch-active .page .display,
+html.glitch-active .page h1,
+html.glitch-active .page h2,
+html.glitch-active .page h3,
+html.glitch-active .page .body,
+html.glitch-active .page .label,
+html.glitch-active .page .mono,
+html.glitch-active .page blockquote,
+html.glitch-active .page .work-card__name,
+html.glitch-active .page .contact__email,
+html.glitch-active .page .nav__link,
+html.glitch-active .page .nav__overlay-link,
+html.glitch-active .page .footer__name {
+  animation: text-glitch-burst 0.55s steps(3) forwards;
+}
+
+@keyframes text-glitch-burst {
+  0% {
+    transform: translate(0);
+    text-shadow: none;
+    clip-path: inset(0 0 0 0);
+  }
+  15% {
+    transform: translate(-4px, 2px) skewX(-2deg);
+    text-shadow: 3px 0 var(--accent-m), -3px 0 var(--accent-c);
+    clip-path: inset(0 0 55% 0);
+  }
+  35% {
+    transform: translate(5px, -2px) skewX(3deg);
+    text-shadow: -4px 0 var(--accent-c), 4px 0 var(--accent-m);
+    clip-path: inset(45% 0 0 0);
+  }
+  55% {
+    transform: translate(-2px, 0);
+    text-shadow: 2px 0 var(--accent-m), -2px 0 var(--accent-c);
+    clip-path: inset(20% 0 30% 0);
+  }
+  75% {
+    transform: translate(3px, 1px);
+    filter: invert(0.05);
+  }
+  100% {
+    transform: skewX(var(--warp-skew, 0deg)) translate(0);
+    text-shadow:
+      var(--warp-split, 0px) 0 var(--accent-m),
+      calc(var(--warp-split, 0px) * -1) 0 var(--accent-c);
+    clip-path: inset(0 0 0 0);
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.warp-text-high .page .display,
+  html.warp-text-high .page h1,
+  html.warp-text-high .page h2,
+  html.warp-text-high .page .body,
+  html.warp-text-high .page .label,
+  html.glitch-active .page * {
+    animation: none !important;
+    transform: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+  }
+}

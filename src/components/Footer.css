@@ -1,0 +1,26 @@
+.footer {
+  padding: 2rem var(--pad) 3rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer__name {
+  font-size: 1.25rem;
+}
+
+.footer__copy,
+.footer__loc {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}

@@ -1,0 +1,160 @@
+.portrait {
+  position: relative;
+  user-select: none;
+}
+
+.portrait--hero {
+  width: min(52vw, 520px);
+  aspect-ratio: 3 / 4;
+  margin-left: auto;
+}
+
+.portrait--about {
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 3 / 4;
+  margin: 0 auto;
+}
+
+.portrait__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.portrait__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+}
+
+.portrait__layer--base {
+  z-index: 4;
+  filter: contrast(1.05);
+}
+
+.portrait__layer--r {
+  z-index: 5;
+  mix-blend-mode: screen;
+  opacity: calc(0.25 + var(--warp, 0.35) * 0.55);
+  filter: sepia(1) hue-rotate(280deg) saturate(4);
+  clip-path: inset(0 48% 0 0);
+}
+
+.portrait__layer--b {
+  z-index: 5;
+  mix-blend-mode: screen;
+  opacity: calc(0.2 + var(--warp, 0.35) * 0.5);
+  filter: sepia(1) hue-rotate(160deg) saturate(3);
+  clip-path: inset(0 0 0 48%);
+}
+
+.portrait--glitch .portrait__layer {
+  animation: portrait-glitch 0.45s steps(4);
+}
+
+@keyframes portrait-glitch {
+  0% {
+    transform: translate(0);
+    filter: none;
+  }
+  25% {
+    transform: translate(-8px, 2px);
+    filter: invert(0.1);
+  }
+  50% {
+    transform: translate(6px, -4px);
+  }
+  75% {
+    transform: translate(-3px, 6px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+.portrait__scan {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.12) 2px,
+    rgba(0, 0, 0, 0.12) 4px
+  );
+  opacity: calc(0.25 + var(--warp, 0.35) * 0.4);
+  mix-blend-mode: overlay;
+}
+
+.portrait__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.portrait__ring--1 {
+  inset: -12%;
+  animation: ring-spin 24s linear infinite;
+}
+
+.portrait__ring--2 {
+  inset: -22%;
+  border-style: dashed;
+  animation: ring-spin 40s linear infinite reverse;
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.portrait__coords {
+  position: absolute;
+  bottom: 8%;
+  left: -1rem;
+  z-index: 6;
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  color: var(--accent-c);
+  writing-mode: vertical-rl;
+  opacity: 0.7;
+}
+
+.portrait__orbit {
+  position: absolute;
+  inset: -18%;
+  width: 136%;
+  height: 136%;
+  left: -18%;
+  animation: ring-spin 30s linear infinite;
+  opacity: 0.35;
+}
+
+.portrait__orbit-text {
+  font-size: 7px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  fill: var(--fg-muted);
+}
+
+.portrait--about .portrait__orbit {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .portrait--hero {
+    width: min(75vw, 360px);
+    margin: 2rem auto 0;
+  }
+}

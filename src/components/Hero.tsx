@@ -1,0 +1,115 @@
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { site } from "../data/site";
+import { Portrait } from "./Portrait";
+import { MagneticText } from "./MagneticText";
+import { useMediaQuery } from "../hooks/useMediaQuery";
+import { ScrambleText } from "./ScrambleText";
+import "./Hero.css";
+
+export function Hero() {
+  const isCoarse = useMediaQuery("(pointer: coarse)");
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+  const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, 180]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.92]);
+
+  const [first, ...rest] = site.name.split(" ");
+
+  return (
+    <section ref={ref} className="hero" id="top">
+      <motion.div
+        className="hero__grid"
+        style={{ opacity, y, scale }}
+      >
+        <div className="hero__copy">
+          <div className="hero__meta label">
+            <ScrambleText text={site.role} trigger="hover" />
+            <span>—</span>
+            <span>{site.location}</span>
+          </div>
+
+          <h1 className="hero__title display">
+            <span className="hero__line">
+              <motion.span
+                initial={{ y: "110%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+                className="hero__line-inner"
+              >
+                {isCoarse ? first : <MagneticText text={first} />}
+              </motion.span>
+            </span>
+            <span className="hero__line hero__line--accent">
+              <motion.span
+                initial={{ y: "110%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
+                className="hero__line-inner"
+              >
+                {isCoarse ? rest.join(" ") : <MagneticText text={rest.join(" ")} />}
+              </motion.span>
+            </span>
+          </h1>
+
+          <motion.p
+            className="hero__desc body"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.65, duration: 0.8 }}
+          >
+            {site.summary}
+          </motion.p>
+
+          <motion.div
+            className="hero__actions"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.9 }}
+          >
+            <a
+              href="#playground"
+              className="hero__btn hero__btn--primary mono"
+              data-cursor="hover"
+              data-cursor-label="Go"
+            >
+              Enter the lab
+            </a>
+            <a
+              href="#work"
+              className="hero__btn hero__btn--ghost mono"
+              data-cursor="hover"
+            >
+              View work
+            </a>
+          </motion.div>
+
+          <div className="hero__footer">
+            <a href="#work" className="hero__scroll mono" data-cursor="hover">
+              <span>Scroll</span>
+              <motion.span
+                className="hero__scroll-line"
+                animate={{ scaleY: [0.3, 1, 0.3] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              />
+            </a>
+            <span className="hero__index mono">© {site.year}</span>
+          </div>
+        </div>
+
+        <motion.div
+          className="hero__visual"
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.4, duration: 1, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <Portrait variant="hero" />
+        </motion.div>
+      </motion.div>
+    </section>
+  );
+}

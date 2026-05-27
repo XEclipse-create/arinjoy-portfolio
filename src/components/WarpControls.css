@@ -1,0 +1,64 @@
+.warp-controls {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: max(var(--pad), env(safe-area-inset-left));
+  right: max(var(--pad), env(safe-area-inset-right));
+  z-index: 2147483646;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 0.85rem 1rem;
+  background: rgba(5, 5, 5, 0.92);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 8px;
+  max-width: 400px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  isolation: isolate;
+  pointer-events: auto;
+}
+
+.warp-controls__label {
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-c);
+  width: 100%;
+}
+
+.warp-controls__slider {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  accent-color: var(--accent-m);
+  height: 28px;
+  touch-action: manipulation;
+}
+
+.warp-controls__btn {
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.55rem 0.9rem;
+  min-height: 44px;
+  border: 1px solid var(--accent-m);
+  color: var(--accent-m);
+  border-radius: 4px;
+  transition: background 0.25s ease, color 0.25s ease;
+  touch-action: manipulation;
+}
+
+.warp-controls__btn:hover,
+.warp-controls__btn:active {
+  background: var(--accent-m);
+  color: var(--bg);
+}
+
+@media (min-width: 769px) {
+  .warp-controls {
+    right: auto;
+    max-width: min(360px, calc(100vw - 2 * var(--pad)));
+  }
+}

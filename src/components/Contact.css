@@ -1,0 +1,76 @@
+.contact {
+  padding: clamp(8rem, 20vh, 14rem) var(--pad);
+  border-top: 1px solid var(--border);
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+}
+
+.contact__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.contact__title {
+  font-size: clamp(2rem, 6vw, 4rem);
+  margin: 1.5rem 0 3rem;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.contact__email {
+  position: relative;
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(1rem, 4.5vw, 3rem);
+  word-break: break-word;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 2.5rem;
+  text-transform: lowercase;
+}
+
+.contact__email-base {
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+.contact__email-r,
+.contact__email-b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact__email--warp .contact__email-base {
+  color: var(--fg);
+}
+
+.contact__email--warp .contact__email-r {
+  opacity: 0.7;
+  color: var(--accent-m);
+  transform: translate(4px, -2px);
+  mix-blend-mode: screen;
+}
+
+.contact__email--warp .contact__email-b {
+  opacity: 0.7;
+  color: var(--accent-c);
+  transform: translate(-4px, 2px);
+  mix-blend-mode: screen;
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}

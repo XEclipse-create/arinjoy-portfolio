@@ -1,0 +1,177 @@
+.exp {
+  padding: clamp(6rem, 12vh, 8rem) var(--pad);
+  border-top: 1px solid var(--border);
+}
+
+.exp__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.exp__head {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+  .exp__head {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .exp__pdf {
+    justify-self: end;
+  }
+}
+
+.exp__title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  grid-column: 1 / -1;
+}
+
+.exp__title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.exp__pdf {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.exp__item {
+  border-top: 1px solid var(--border);
+}
+
+.exp__trigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1.5fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.5rem 0;
+  text-align: left;
+  transition: opacity 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .exp__trigger {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+
+  .exp__period {
+    grid-column: 1 / -1;
+  }
+
+  .exp__company {
+    display: none;
+  }
+}
+
+.exp__trigger:hover {
+  opacity: 0.7;
+}
+
+.exp__period {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--fg-muted);
+}
+
+.exp__role {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+}
+
+.exp__company {
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+}
+
+.exp__toggle {
+  font-size: 1.25rem;
+  width: 2rem;
+  text-align: center;
+}
+
+.exp__highlights {
+  list-style: none;
+  overflow: hidden;
+  padding-bottom: 1.5rem;
+  padding-left: clamp(0, 20vw, 25%);
+}
+
+.exp__highlights li {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--fg-muted);
+  padding: 0.35rem 0;
+  padding-left: 1rem;
+  border-left: 1px solid var(--border);
+  margin-bottom: 0.5rem;
+}
+
+.exp__secondary {
+  display: grid;
+  gap: 3rem;
+  margin-top: 5rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 900px) {
+  .exp__secondary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.exp__block .label {
+  margin-bottom: 1.25rem;
+  display: block;
+}
+
+.exp__edu {
+  margin-bottom: 1.5rem;
+}
+
+.exp__edu-degree {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  margin-bottom: 0.35rem;
+}
+
+.exp__edu-meta {
+  font-size: 0.65rem;
+  color: var(--fg-muted);
+}
+
+.exp__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.exp__skills span {
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+}
+
+.exp__certs {
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+  line-height: 1.8;
+}
+
+.exp__pub-title {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}

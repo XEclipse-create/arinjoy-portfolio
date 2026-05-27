@@ -1,0 +1,9 @@
+.magnetic {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.magnetic__char {
+  display: inline-block;
+  will-change: transform;
+}

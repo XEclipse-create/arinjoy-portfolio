@@ -1,0 +1,222 @@
+.visitors {
+  padding: clamp(4rem, 10vh, 7rem) var(--pad);
+  border-top: 1px solid var(--border);
+}
+
+.visitors__head {
+  max-width: var(--max);
+  margin: 0 auto 1.5rem;
+}
+
+.visitors__title {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  text-transform: uppercase;
+  margin: 0.75rem 0 1rem;
+}
+
+.visitors__desc {
+  max-width: 52ch;
+  color: var(--fg-muted);
+}
+
+.visitors__cta {
+  max-width: var(--max);
+  margin: 0 auto 1.5rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-m);
+}
+
+.visitors__cta-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--accent-c);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.visitors__filters {
+  max-width: var(--max);
+  margin: 0 auto 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.visitors__filter {
+  padding: 0.5rem 1rem;
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+
+.visitors__filter--on {
+  border-color: var(--accent-c);
+  color: var(--accent-c);
+}
+
+.visitors__layout {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr min(360px, 100%);
+  gap: 2rem;
+  align-items: start;
+}
+
+.visitors__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.visitors__empty {
+  grid-column: 1 / -1;
+  color: var(--fg-muted);
+}
+
+.visitors__detail {
+  position: sticky;
+  top: 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.visitors__edit {
+  padding: 0.65rem 1rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--accent-m);
+  background: rgba(255, 45, 106, 0.08);
+  color: var(--accent-m);
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.visitors__inspo {
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+}
+
+.visitors__pick {
+  color: var(--fg-muted);
+}
+
+.visitors__editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.visitors__editor-title {
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-c);
+}
+
+.visitors__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.visitors__field span,
+.visitors__field-label {
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.visitors__field input,
+.visitors__field textarea {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  padding: 0.5rem 0.65rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--fg);
+}
+
+.visitors__mini-picks,
+.visitors__mini-stickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.visitors__mini-picks button,
+.visitors__mini-stickers button {
+  font-size: 0.55rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+
+.visitors__mini-picks button.on,
+.visitors__mini-stickers button.on {
+  border-color: var(--accent-c);
+  color: var(--accent-c);
+}
+
+.visitors__mini-accents {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.visitors__mini-accents button {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--sw);
+  cursor: pointer;
+}
+
+.visitors__mini-accents button.on {
+  border-color: var(--fg);
+}
+
+.visitors__editor-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.visitors__editor-actions button {
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+
+.visitors__save {
+  border-color: var(--accent-c) !important;
+  color: var(--accent-c) !important;
+}
+
+@media (max-width: 900px) {
+  .visitors__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .visitors__detail {
+    position: static;
+  }
+}

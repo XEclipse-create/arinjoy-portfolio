@@ -1,0 +1,9 @@
+.scroll-line-reveal {
+  display: block;
+  overflow: hidden;
+}
+
+.split-text__word--italic {
+  font-style: italic;
+  color: var(--sage-light);
+}

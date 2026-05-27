@@ -1,0 +1,20 @@
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tilt-card__glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.9;
+}
+
+.tilt-card__content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
