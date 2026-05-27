@@ -24,6 +24,13 @@ export class SoundEngine {
   private lastWarp = 0;
   private musicMode: "file" | "procedural" | "none" = "none";
   private hoverNote = 0;
+  private outputAnalyser: AnalyserNode | null = null;
+  private musicElementSource: MediaElementAudioSourceNode | null = null;
+  private volumeMonitorRaf: number | null = null;
+  private volumeBaseline = 0;
+  private lastVolumeGlitchAt = 0;
+  private onVolumeButton?: () => void;
+  private onMusicVolumeChange?: () => void;
 
   private ensureCtx(): AudioContext | null {
     try {
@@ -40,6 +47,12 @@ export class SoundEngine {
         this.sfxGain = this.ctx.createGain();
         this.sfxGain.gain.value = 1;
         this.sfxGain.connect(this.master);
+
+        this.outputAnalyser = this.ctx.createAnalyser();
+        this.outputAnalyser.fftSize = 256;
+        this.outputAnalyser.smoothingTimeConstant = 0.35;
+        this.master.connect(this.outputAnalyser);
+        this.outputAnalyser.connect(this.ctx.destination);
       }
       if (this.ctx.state === "suspended") void this.ctx.resume();
       return this.ctx;
@@ -48,10 +61,85 @@ export class SoundEngine {
     }
   }
 
+  setVolumeButtonHandler(handler?: () => void) {
+    this.onVolumeButton = handler;
+  }
+
+  private connectMusicElementToGraph() {
+    const ctx = this.ctx;
+    if (!ctx || !this.musicEl || !this.master || this.musicElementSource) return;
+    try {
+      this.musicElementSource = ctx.createMediaElementSource(this.musicEl);
+      this.musicElementSource.connect(this.master);
+    } catch {
+      /* already routed */
+    }
+  }
+
+  private bindMusicVolumeEvents() {
+    if (!this.musicEl || this.onMusicVolumeChange) return;
+    this.onMusicVolumeChange = () => {
+      if (!this.enabled) return;
+      this.onVolumeButton?.();
+    };
+    this.musicEl.addEventListener("volumechange", this.onMusicVolumeChange);
+  }
+
+  startVolumeMonitor() {
+    if (this.volumeMonitorRaf !== null) return;
+    this.ensureCtx();
+    if (!this.outputAnalyser) return;
+
+    const data = new Uint8Array(this.outputAnalyser.fftSize);
+    const tick = () => {
+      if (!this.enabled || !this.onVolumeButton) {
+        this.volumeMonitorRaf = null;
+        return;
+      }
+
+      this.outputAnalyser!.getByteTimeDomainData(data);
+      let sum = 0;
+      for (let i = 0; i < data.length; i++) {
+        const n = (data[i] - 128) / 128;
+        sum += n * n;
+      }
+      const rms = Math.sqrt(sum / data.length);
+      const baseline = this.volumeBaseline || rms;
+      const delta = Math.abs(rms - baseline);
+      const now = Date.now();
+
+      if (
+        baseline > 0.02 &&
+        delta > 0.07 &&
+        now - this.lastVolumeGlitchAt > 450
+      ) {
+        this.lastVolumeGlitchAt = now;
+        this.onVolumeButton();
+      }
+
+      this.volumeBaseline = baseline * 0.92 + rms * 0.08;
+      this.volumeMonitorRaf = requestAnimationFrame(tick);
+    };
+
+    this.volumeBaseline = 0;
+    this.volumeMonitorRaf = requestAnimationFrame(tick);
+  }
+
+  stopVolumeMonitor() {
+    if (this.volumeMonitorRaf !== null) {
+      cancelAnimationFrame(this.volumeMonitorRaf);
+      this.volumeMonitorRaf = null;
+    }
+    this.volumeBaseline = 0;
+  }
+
   setEnabled(on: boolean) {
     this.enabled = on;
     if (on) void this.startMusic();
-    else this.stopMusic();
+    else {
+      this.stopMusic();
+      this.stopVolumeMonitor();
+    }
   }
 
   isEnabled() {
@@ -221,16 +309,28 @@ export class SoundEngine {
 
     if (url) {
       if (!this.musicEl || !this.musicEl.src.endsWith(url)) {
+        if (this.onMusicVolumeChange && this.musicEl) {
+          this.musicEl.removeEventListener(
+            "volumechange",
+            this.onMusicVolumeChange
+          );
+          this.onMusicVolumeChange = undefined;
+        }
         this.musicEl = new Audio(url);
         this.musicEl.loop = true;
         this.musicEl.volume = 0.38;
         this.musicEl.preload = "auto";
+        this.musicElementSource = null;
       }
+
+      this.connectMusicElementToGraph();
+      this.bindMusicVolumeEvents();
 
       try {
         await this.musicEl.play();
         this.musicMode = "file";
         this.stopProceduralMusic();
+        if (this.onVolumeButton) this.startVolumeMonitor();
         return;
       } catch {
         /* fall through */
@@ -238,6 +338,7 @@ export class SoundEngine {
     }
 
     this.startProceduralMusic();
+    if (this.onVolumeButton) this.startVolumeMonitor();
   }
 
   stopMusic() {

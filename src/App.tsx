@@ -19,6 +19,7 @@ import { Footer } from "./components/Footer";
 import { WarpControls } from "./components/WarpControls";
 import { SoundToggle } from "./components/SoundToggle";
 import { BreakpointSync } from "./components/BreakpointSync";
+import { VolumeGlitchSync } from "./components/VolumeGlitchSync";
 import { useLenis } from "./hooks/useLenis";
 import { useMediaQuery } from "./hooks/useMediaQuery";
 import { useHoverSound } from "./hooks/useHoverSound";
@@ -30,6 +31,7 @@ import {
 import { getSoundPref } from "./lib/soundPrefs";
 import { LAYOUT } from "./lib/breakpoints";
 import "./styles/warp-text.css";
+import "./styles/volume-glitch.css";
 import "./components/Hero.css";
 
 type AppPhase = "loading" | "welcome" | "onboarding" | "portfolio";
@@ -103,6 +105,7 @@ function PortfolioInner() {
   return (
     <>
       <BreakpointSync />
+      <VolumeGlitchSync active={inPortfolio} />
       <CustomCursor />
       <AmbientCanvas />
       <div className="grain" aria-hidden />

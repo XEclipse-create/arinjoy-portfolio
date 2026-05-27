@@ -1,22 +1,20 @@
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { site } from "../data/site";
+import { LAYOUT } from "../lib/breakpoints";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 import { ScrambleText } from "./ScrambleText";
+import { ScrollReveal } from "./ScrollReveal";
 import "./Contact.css";
 
 export function Contact() {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
+  const isTouchLayout = useMediaQuery(LAYOUT.belowLaptop);
   const inView = useInView(ref, { once: true, margin: "-20%" });
   const [warpEmail, setWarpEmail] = useState(false);
 
-  return (
-    <section ref={ref} className="contact" id="contact">
-      <motion.div
-        className="contact__inner"
-        initial={{ opacity: 0, y: 50 }}
-        animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-      >
+  const inner = (
+    <>
         <span className="label">05 — Contact</span>
         <h2 className="contact__title display">
           <ScrambleText text="Have a project in mind?" trigger="hover" />
@@ -57,7 +55,24 @@ export function Contact() {
             {site.phone}
           </a>
         </div>
-      </motion.div>
-    </section>
+    </>
+  );
+
+  return (
+    <ScrollReveal as="section" id="contact" className="contact" y={44}>
+      {isTouchLayout ? (
+        <div className="contact__inner">{inner}</div>
+      ) : (
+        <motion.div
+          ref={ref}
+          className="contact__inner"
+          initial={{ opacity: 0, y: 50 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {inner}
+        </motion.div>
+      )}
+    </ScrollReveal>
   );
 }

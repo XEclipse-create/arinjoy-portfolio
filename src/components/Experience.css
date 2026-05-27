@@ -3,6 +3,10 @@
   border-top: 1px solid var(--border);
 }
 
+.exp__wrap {
+  display: block;
+}
+
 .exp__inner {
   max-width: var(--max);
   margin: 0 auto;

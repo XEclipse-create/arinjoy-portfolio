@@ -3,20 +3,22 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { site } from "../data/site";
 import { Portrait } from "./Portrait";
 import { MagneticText } from "./MagneticText";
+import { LAYOUT } from "../lib/breakpoints";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { ScrambleText } from "./ScrambleText";
 import "./Hero.css";
 
 export function Hero() {
   const isCoarse = useMediaQuery("(pointer: coarse)");
+  const isTouchLayout = useMediaQuery(LAYOUT.belowLaptop);
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
   });
   const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
-  const y = useTransform(scrollYProgress, [0, 1], [0, 180]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.92]);
+  const y = useTransform(scrollYProgress, (v) => v * (isTouchLayout ? 48 : 180));
+  const scale = useTransform(scrollYProgress, (v) => 1 - v * (isTouchLayout ? 0.04 : 0.08));
 
   const [first, ...rest] = site.name.split(" ");
 
@@ -107,7 +109,7 @@ export function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.4, duration: 1, ease: [0.16, 1, 0.3, 1] }}
         >
-          <Portrait variant="hero" />
+          <Portrait />
         </motion.div>
       </motion.div>
     </section>

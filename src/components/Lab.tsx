@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { constellationNodes } from "../data/projects";
 import { useWarp } from "../context/WarpContext";
 import { useSound } from "../context/SoundContext";
+import { ScrollReveal } from "./ScrollReveal";
 import "./Lab.css";
 
 const STAR_TEXTURE = "/textures/star-glow.svg";
@@ -237,7 +238,7 @@ export function Lab() {
   };
 
   return (
-    <section className="lab" id="playground">
+    <ScrollReveal as="section" id="playground" className="lab" delay={0.05}>
       <header className="lab__head">
         <span className="label">Lab — Interact</span>
         <h2 className="lab__title display">Constellation</h2>
@@ -277,6 +278,6 @@ export function Lab() {
           </p>
         </div>
       </div>
-    </section>
+    </ScrollReveal>
   );
 }

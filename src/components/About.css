@@ -5,19 +5,17 @@
   overflow-y: visible;
 }
 
-.about__grid {
-  display: grid;
-  gap: 4rem;
-  max-width: var(--max);
-  margin: 0 auto;
-  align-items: center;
+.about__inner {
+  display: block;
 }
 
-@media (min-width: 1024px) {
-  .about__grid {
-    grid-template-columns: minmax(280px, 380px) 1fr;
-    gap: 5rem;
-  }
+.about__grid {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.about__copy {
+  max-width: 52rem;
 }
 
 .about__quote {

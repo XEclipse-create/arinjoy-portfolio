@@ -8,6 +8,7 @@ import {
 } from "../data/resume";
 import { certificates } from "../data/site";
 import { site } from "../data/site";
+import { ScrollReveal } from "./ScrollReveal";
 import "./Experience.css";
 
 export function Experience() {
@@ -16,7 +17,8 @@ export function Experience() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section ref={ref} className="exp" id="experience">
+    <ScrollReveal as="section" id="experience" className="exp" delay={0.04}>
+    <section ref={ref} className="exp__wrap">
       <div className="exp__inner">
         <header className="exp__head">
           <span className="label">04 — Experience</span>
@@ -116,5 +118,6 @@ export function Experience() {
         </div>
       </div>
     </section>
+    </ScrollReveal>
   );
 }

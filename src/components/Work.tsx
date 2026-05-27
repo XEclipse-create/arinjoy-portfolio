@@ -5,6 +5,7 @@ import { TiltCard } from "./TiltCard";
 import { ScrambleText } from "./ScrambleText";
 import { LAYOUT } from "../lib/breakpoints";
 import { useMediaQuery } from "../hooks/useMediaQuery";
+import { ScrollReveal, ScrollRevealItem } from "./ScrollReveal";
 import "./Work.css";
 
 function ProjectCard({ p, i }: { p: (typeof projects)[0]; i: number }) {
@@ -56,7 +57,7 @@ export function Work() {
 
   if (isMobile) {
     return (
-      <section ref={sectionRef} className="work-section work-section--mobile" id="work">
+      <ScrollReveal as="section" id="work" className="work-section work-section--mobile">
         <header className="work-section__head work-section__head--static">
           <span className="label">01 — Selected work</span>
           <h2 className="work-section__title display">
@@ -65,10 +66,12 @@ export function Work() {
         </header>
         <div className="work-track work-track--stack">
           {projects.map((p, i) => (
-            <ProjectCard key={p.id} p={p} i={i} />
+            <ScrollRevealItem key={p.id} delay={i * 0.08}>
+              <ProjectCard p={p} i={i} />
+            </ScrollRevealItem>
           ))}
         </div>
-      </section>
+      </ScrollReveal>
     );
   }
 

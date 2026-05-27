@@ -13,6 +13,7 @@ import {
   updateCard,
 } from "../lib/visitorStore";
 import { VisitorCardDisplay } from "./VisitorCardDisplay";
+import { ScrollReveal } from "./ScrollReveal";
 import "./VisitorGallery.css";
 
 type Filter = "all" | "seeds" | "yours";
@@ -71,7 +72,7 @@ export function VisitorGallery() {
   };
 
   return (
-    <section className="visitors" id="visitors">
+    <ScrollReveal as="section" id="visitors" className="visitors" delay={0.06}>
       <header className="visitors__head">
         <span className="label">Visitor gallery</span>
         <h2 className="visitors__title display">Cards in orbit</h2>
@@ -298,6 +299,6 @@ export function VisitorGallery() {
           )}
         </aside>
       </div>
-    </section>
+    </ScrollReveal>
   );
 }

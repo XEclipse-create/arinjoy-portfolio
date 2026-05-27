@@ -138,4 +138,8 @@ html[data-warp-effects="on"].glitch-active .page main h2 {
     transform: none !important;
     filter: none !important;
   }
+
+  html.volume-glitch-active .page {
+    animation: volume-ui-glitch 0.48s steps(3) forwards !important;
+  }
 }

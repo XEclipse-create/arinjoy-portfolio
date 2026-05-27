@@ -1,0 +1,18 @@
+@media (max-width: 1023px) {
+  .scroll-reveal {
+    will-change: opacity, transform;
+  }
+
+  .scroll-reveal__item {
+    will-change: opacity, transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal__item {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

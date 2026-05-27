@@ -1,0 +1,74 @@
+/* Hardware volume → UI glitch (mobile / tablet, sound on) */
+
+@keyframes volume-ui-glitch {
+  0% {
+    transform: translate(0);
+    filter: none;
+  }
+  12% {
+    transform: translate(-6px, 3px) skewX(-1.5deg);
+    filter: hue-rotate(90deg) contrast(1.2);
+  }
+  28% {
+    transform: translate(8px, -4px) skewX(2deg);
+    filter: hue-rotate(-60deg) saturate(1.4);
+  }
+  44% {
+    transform: translate(-4px, 2px);
+    clip-path: inset(8% 0 42% 0);
+  }
+  58% {
+    transform: translate(5px, -2px) scale(1.01);
+    clip-path: inset(38% 0 12% 0);
+  }
+  72% {
+    transform: translate(-3px, 0);
+    filter: invert(0.06);
+  }
+  100% {
+    transform: translate(0);
+    filter: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes volume-chrome-flash {
+  0%,
+  100% {
+    opacity: 1;
+    border-color: var(--border);
+  }
+  25% {
+    opacity: 0.85;
+    border-color: var(--accent-m);
+    box-shadow: 0 0 24px rgba(255, 45, 106, 0.35);
+  }
+  50% {
+    border-color: var(--accent-c);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+  }
+}
+
+html.volume-glitch-active .page {
+  animation: volume-ui-glitch 0.48s steps(3) forwards;
+}
+
+html.volume-glitch-active .nav,
+html.volume-glitch-active .sound-toggle {
+  animation: volume-chrome-flash 0.48s steps(2) forwards;
+}
+
+html.volume-glitch-active .grain {
+  opacity: 0.12;
+  transition: opacity 0.05s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.volume-glitch-active .page,
+  html.volume-glitch-active .nav,
+  html.volume-glitch-active .sound-toggle {
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}

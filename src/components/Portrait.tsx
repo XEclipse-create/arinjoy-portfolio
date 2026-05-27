@@ -7,11 +7,10 @@ import "./Portrait.css";
 const SRC = "/arinjoy.png";
 
 type PortraitProps = {
-  variant?: "hero" | "about";
   className?: string;
 };
 
-export function Portrait({ variant = "hero", className = "" }: PortraitProps) {
+export function Portrait({ className = "" }: PortraitProps) {
   const ref = useRef<HTMLDivElement>(null);
   const { nx, ny } = usePointer();
   const { intensity, glitching } = useWarp();
@@ -41,7 +40,7 @@ export function Portrait({ variant = "hero", className = "" }: PortraitProps) {
   return (
     <div
       ref={ref}
-      className={`portrait portrait--${variant} ${className} ${glitching ? "portrait--glitch" : ""}`}
+      className={`portrait portrait--hero ${className} ${glitching ? "portrait--glitch" : ""}`}
       data-cursor="hover"
       data-cursor-label="Distort"
     >
@@ -81,21 +80,19 @@ export function Portrait({ variant = "hero", className = "" }: PortraitProps) {
         </div>
       </motion.div>
 
-      {variant === "hero" && (
-        <svg className="portrait__orbit" viewBox="0 0 200 200" aria-hidden>
-          <defs>
-            <path
-              id="orbitPath"
-              d="M 100,100 m -75,0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0"
-            />
-          </defs>
-          <text className="portrait__orbit-text mono">
-            <textPath href="#orbitPath" startOffset="0%">
-              ARINJOY · SDE II · HERE · MUMBAI · AI · REACT ·
-            </textPath>
-          </text>
-        </svg>
-      )}
+      <svg className="portrait__orbit" viewBox="0 0 200 200" aria-hidden>
+        <defs>
+          <path
+            id="orbitPath"
+            d="M 100,100 m -75,0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0"
+          />
+        </defs>
+        <text className="portrait__orbit-text mono">
+          <textPath href="#orbitPath" startOffset="0%">
+            ARINJOY · SDE II · HERE · MUMBAI · AI · REACT ·
+          </textPath>
+        </text>
+      </svg>
     </div>
   );
 }

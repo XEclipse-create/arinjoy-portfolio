@@ -9,13 +9,6 @@
   margin-left: auto;
 }
 
-.portrait--about {
-  width: 100%;
-  max-width: 380px;
-  aspect-ratio: 3 / 4;
-  margin: 0 auto;
-}
-
 .portrait__frame {
   position: relative;
   width: 100%;
@@ -146,10 +139,6 @@
   letter-spacing: 0.35em;
   text-transform: uppercase;
   fill: var(--fg-muted);
-}
-
-.portrait--about .portrait__orbit {
-  display: none;
 }
 
 @media (max-width: 1023px) {

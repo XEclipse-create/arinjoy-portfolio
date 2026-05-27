@@ -3,9 +3,9 @@ import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { site } from "../data/site";
 import { LAYOUT } from "../lib/breakpoints";
 import { useMediaQuery } from "../hooks/useMediaQuery";
-import { Portrait } from "./Portrait";
 import { ScrambleText } from "./ScrambleText";
 import { DragSkills } from "./DragSkills";
+import { ScrollReveal } from "./ScrollReveal";
 import "./About.css";
 
 export function About() {
@@ -19,20 +19,17 @@ export function About() {
   const rotate = useTransform(scrollYProgress, [0, 1], [-3, 3]);
 
   return (
-    <section ref={ref} className="about" id="about">
+    <ScrollReveal
+      as="section"
+      id="about"
+      className="about"
+      margin="-12% 0px -8% 0px"
+    >
+    <section ref={ref} className="about__inner">
       <motion.div
         className="about__grid"
         style={reduceMotion ? undefined : { rotate }}
       >
-        <motion.div
-          className="about__visual"
-          initial={{ opacity: 0, x: -40 }}
-          animate={inView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <Portrait variant="about" />
-        </motion.div>
-
         <motion.div
           className="about__copy"
           initial={{ opacity: 0, y: 40 }}
@@ -63,5 +60,6 @@ export function About() {
 
       <DragSkills />
     </section>
+    </ScrollReveal>
   );
 }
