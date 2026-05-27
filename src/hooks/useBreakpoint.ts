@@ -3,14 +3,12 @@ import {
   BP,
   BP_LABEL,
   BP_SLUG,
-  MQ,
   getBreakpointKey,
   type BreakpointKey,
   type BreakpointSlug,
 } from "../lib/breakpoints";
-import { useMediaQuery } from "./useMediaQuery";
 
-export type BreakpointState = {
+type BreakpointState = {
   /** Active Chrome DevTools tier */
   key: BreakpointKey;
   slug: BreakpointSlug;
@@ -80,22 +78,4 @@ export function useBreakpointAttribute() {
       delete document.documentElement.dataset.bp;
     };
   }, [slug]);
-}
-
-/** Convenience booleans from standard layout MQ strings */
-export function useLayoutBreakpoints() {
-  const isPhone = useMediaQuery(MQ.phone);
-  const isBelowLaptop = useMediaQuery(MQ.belowLaptop);
-  const isTabletUp = useMediaQuery(MQ.tabletUp);
-  const isLaptopUp = useMediaQuery(MQ.laptopUp);
-  const isLaptopLUp = useMediaQuery(MQ.laptopLUp);
-  const is4KUp = useMediaQuery(MQ.fourKUp);
-  return {
-    isPhone,
-    isBelowLaptop,
-    isTabletUp,
-    isLaptopUp,
-    isLaptopLUp,
-    is4KUp,
-  };
 }

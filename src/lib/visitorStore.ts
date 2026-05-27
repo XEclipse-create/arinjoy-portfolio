@@ -52,36 +52,11 @@ export function hasCustomCard(): boolean {
   );
 }
 
-export function isGuestSession(): boolean {
-  const card = getMyCard();
-  return (
-    card !== null &&
-    !card.isSeed &&
-    card.isGuest === true &&
-    card.ownerId === getOwnerId()
-  );
-}
-
 export function needsCardOnboarding(): boolean {
   const card = getMyCard();
   if (!card || card.isSeed) return true;
   if (card.ownerId !== getOwnerId()) return true;
   return card.isGuest === true;
-}
-
-export function isLoggedIn(): boolean {
-  const card = getMyCard();
-  if (
-    card === null ||
-    card.isSeed ||
-    card.ownerId !== getOwnerId()
-  ) {
-    return false;
-  }
-  if (localStorage.getItem(SESSION_KEY) !== "1") {
-    markSessionActive();
-  }
-  return true;
 }
 
 export function getUserCards(): VisitorCard[] {
@@ -170,11 +145,3 @@ export function updateCard(
   return updated;
 }
 
-export function hasVisitorCard(): boolean {
-  return isLoggedIn();
-}
-
-export function clearSession() {
-  localStorage.removeItem(SESSION_KEY);
-  localStorage.removeItem(MY_CARD_KEY);
-}

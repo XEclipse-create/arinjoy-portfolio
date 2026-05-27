@@ -84,8 +84,6 @@ export const LAYOUT = {
   mobileNav: MQ.belowLaptop,
   /** Touch-first work / lab layout (below Tablet) */
   phone: MQ.phone,
-  tabletUp: MQ.tabletUp,
-  laptopUp: MQ.laptopUp,
 } as const;
 
 const TIERS: { key: BreakpointKey; min: number }[] = [
@@ -104,8 +102,4 @@ export function getBreakpointKey(width: number): BreakpointKey {
     if (width >= min) return key;
   }
   return "mobileS";
-}
-
-export function getBreakpointSlug(width: number): BreakpointSlug {
-  return BP_SLUG[getBreakpointKey(width)];
 }

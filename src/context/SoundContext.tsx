@@ -25,7 +25,6 @@ type SoundContextValue = {
   playHoverLink: () => void;
   playClick: () => void;
   playEnter: () => void;
-  playSection: () => void;
   playToggle: () => void;
   playStar: () => void;
   playGlitch: () => void;
@@ -74,7 +73,6 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   const playHoverLink = useCallback(() => soundEngine.playHoverLink(), []);
   const playClick = useCallback(() => soundEngine.playClick(), []);
   const playEnter = useCallback(() => soundEngine.playEnter(), []);
-  const playSection = useCallback(() => soundEngine.playSection(), []);
   const playToggle = useCallback(() => soundEngine.playToggle(), []);
   const playStar = useCallback(() => soundEngine.playStar(), []);
   const playGlitch = useCallback(() => soundEngine.playGlitch(), []);
@@ -90,7 +88,6 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       playHoverLink,
       playClick,
       playEnter,
-      playSection,
       playToggle,
       playStar,
       playGlitch,
@@ -105,7 +102,6 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       playHoverLink,
       playClick,
       playEnter,
-      playSection,
       playToggle,
       playStar,
       playGlitch,

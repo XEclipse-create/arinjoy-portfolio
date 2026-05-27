@@ -12,7 +12,7 @@ const FALLBACK_CHORDS = [
   [196, 246.94, 293.66],
 ];
 
-export class SoundEngine {
+class SoundEngine {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
   private musicGain: GainNode | null = null;
@@ -207,11 +207,6 @@ export class SoundEngine {
     [261.63, 329.63, 392, 523.25].forEach((f, i) => {
       setTimeout(() => this.tone(f, 0.55, 0.03, "sine", 0.05), i * 200);
     });
-  }
-
-  playSection() {
-    if (!this.enabled) return;
-    this.tone(196, 0.35, 0.022, "sine");
   }
 
   playToggle() {
