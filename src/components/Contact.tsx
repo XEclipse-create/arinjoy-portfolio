@@ -18,7 +18,7 @@ export function Contact() {
     <>
         <span className="label">05 — Contact</span>
         <h2 className="contact__title display">
-          <ScrambleText text="Hiring for frontend or AI platform roles?" trigger="hover" />
+          <ScrambleText text="Hiring for frontend, fullstack or AI platform roles?" trigger="hover" />
         </h2>
 
         <a

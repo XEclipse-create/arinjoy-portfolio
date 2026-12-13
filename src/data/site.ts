@@ -6,9 +6,9 @@ export const site = {
   phone: "+91 8697517797",
   linkedin: "https://www.linkedin.com/in/arinjoy-banerjee",
   github: "https://github.com/XEclipse-create",
-  headline: "Frontend platform & AI engineer",
+  headline: "Frontend, fullstack platform & AI engineer",
   /** Shown in the hero badge and the hiring snapshot. Edit to match what you're looking for. */
-  openTo: "Open to SDE II / Senior roles in frontend platform & applied AI",
+  openTo: "Open to SDE II / Senior roles in frontend, fullstack platform & applied AI",
   quote:
     "discoveries are out there, waiting to be made. Why not by you?",
   summary:
