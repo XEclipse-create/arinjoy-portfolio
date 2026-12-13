@@ -1,6 +1,46 @@
 type OscType = OscillatorType;
 
-const MUSIC_URLS = ["/audio/relaxing.wav", "/audio/relaxing.mp3"];
+const DESKTOP_MUSIC_URLS = ["/audio/relaxing.wav", "/audio/relaxing.mp3"];
+/** Same loop with overtones and full level: phone speakers can't play its low fundamentals. */
+const PHONE_MUSIC_URLS = ["/audio/relaxing-mobile.wav", ...DESKTOP_MUSIC_URLS];
+
+/** Touch-only devices, which play through small speakers. */
+function isPhone(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(hover: none) and (pointer: coarse)").matches === true
+  );
+}
+
+type OutputProfile = {
+  musicUrls: string[];
+  /** Level of the music file. Applied in the graph, since iOS ignores element volume. */
+  fileGain: number;
+  sfxGain: number;
+  proceduralGain: number;
+  /** Scales what the volume-glitch monitor hears, so it reacts as it does on desktop. */
+  meterGain: number;
+  /** Adds a limiter so the louder phone mix can't clip. */
+  limit: boolean;
+};
+
+const DESKTOP_PROFILE: OutputProfile = {
+  musicUrls: DESKTOP_MUSIC_URLS,
+  fileGain: 0.38,
+  sfxGain: 1,
+  proceduralGain: 0.75,
+  meterGain: 1,
+  limit: false,
+};
+
+const PHONE_PROFILE: OutputProfile = {
+  musicUrls: PHONE_MUSIC_URLS,
+  fileGain: 0.9,
+  sfxGain: 8,
+  proceduralGain: 6,
+  meterGain: 0.05,
+  limit: true,
+};
 
 const PENTATONIC = [392, 440, 523.25, 587.33, 659.25];
 const PENTATONIC_HIGH = [523.25, 587.33, 659.25, 783.99, 880];
@@ -16,6 +56,8 @@ class SoundEngine {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
   private musicGain: GainNode | null = null;
+  private fileGain: GainNode | null = null;
+  private profile: OutputProfile = DESKTOP_PROFILE;
   private sfxGain: GainNode | null = null;
   private musicEl: HTMLAudioElement | null = null;
   private chordInterval: ReturnType<typeof setInterval> | null = null;
@@ -35,24 +77,51 @@ class SoundEngine {
   private ensureCtx(): AudioContext | null {
     try {
       if (!this.ctx) {
-        this.ctx = new AudioContext();
-        this.master = this.ctx.createGain();
-        this.master.gain.value = 0.5;
-        this.master.connect(this.ctx.destination);
+        const ctx = new AudioContext();
+        this.ctx = ctx;
+        this.profile = isPhone() ? PHONE_PROFILE : DESKTOP_PROFILE;
 
-        this.musicGain = this.ctx.createGain();
+        // Unity gain matches the old output: 0.5 sent to the speakers twice.
+        this.master = ctx.createGain();
+        this.master.gain.value = 1;
+        if (this.profile.limit) {
+          const limiter = ctx.createDynamicsCompressor();
+          limiter.threshold.value = -6;
+          limiter.knee.value = 3;
+          limiter.ratio.value = 20;
+          limiter.attack.value = 0.003;
+          limiter.release.value = 0.25;
+          this.master.connect(limiter);
+          limiter.connect(ctx.destination);
+        } else {
+          this.master.connect(ctx.destination);
+        }
+
+        this.musicGain = ctx.createGain();
         this.musicGain.gain.value = 0;
         this.musicGain.connect(this.master);
 
-        this.sfxGain = this.ctx.createGain();
-        this.sfxGain.gain.value = 1;
+        this.fileGain = ctx.createGain();
+        this.fileGain.gain.value = this.profile.fileGain;
+        this.fileGain.connect(this.master);
+
+        this.sfxGain = ctx.createGain();
+        this.sfxGain.gain.value = this.profile.sfxGain;
         this.sfxGain.connect(this.master);
 
-        this.outputAnalyser = this.ctx.createAnalyser();
+        // Metering tap. It reaches the speakers through a muted gain only so
+        // every browser keeps processing it; it adds nothing to the output.
+        const meter = ctx.createGain();
+        meter.gain.value = this.profile.meterGain;
+        this.outputAnalyser = ctx.createAnalyser();
         this.outputAnalyser.fftSize = 256;
         this.outputAnalyser.smoothingTimeConstant = 0.35;
-        this.master.connect(this.outputAnalyser);
-        this.outputAnalyser.connect(this.ctx.destination);
+        const mute = ctx.createGain();
+        mute.gain.value = 0;
+        this.master.connect(meter);
+        meter.connect(this.outputAnalyser);
+        this.outputAnalyser.connect(mute);
+        mute.connect(ctx.destination);
       }
       if (this.ctx.state === "suspended") void this.ctx.resume();
       return this.ctx;
@@ -67,10 +136,10 @@ class SoundEngine {
 
   private connectMusicElementToGraph() {
     const ctx = this.ctx;
-    if (!ctx || !this.musicEl || !this.master || this.musicElementSource) return;
+    if (!ctx || !this.musicEl || !this.fileGain || this.musicElementSource) return;
     try {
       this.musicElementSource = ctx.createMediaElementSource(this.musicEl);
-      this.musicElementSource.connect(this.master);
+      this.musicElementSource.connect(this.fileGain);
     } catch {
       /* already routed */
     }
@@ -270,7 +339,7 @@ class SoundEngine {
     if (ctx && this.musicGain) {
       const t = ctx.currentTime;
       this.musicGain.gain.setValueAtTime(0, t);
-      this.musicGain.gain.linearRampToValueAtTime(0.75, t + 2);
+      this.musicGain.gain.linearRampToValueAtTime(this.profile.proceduralGain, t + 2);
     }
   }
 
@@ -283,7 +352,7 @@ class SoundEngine {
   }
 
   private async findMusicUrl(): Promise<string | null> {
-    for (const url of MUSIC_URLS) {
+    for (const url of this.profile.musicUrls) {
       try {
         const res = await fetch(url, { method: "HEAD" });
         const len = Number(res.headers.get("content-length") ?? 0);
@@ -313,12 +382,15 @@ class SoundEngine {
         }
         this.musicEl = new Audio(url);
         this.musicEl.loop = true;
-        this.musicEl.volume = 0.38;
+        // Level is set by fileGain in the graph; iOS ignores element volume.
+        this.musicEl.volume = 1;
         this.musicEl.preload = "auto";
         this.musicElementSource = null;
       }
 
       this.connectMusicElementToGraph();
+      // Without Web Audio the element plays directly, so set its level there.
+      if (!this.musicElementSource) this.musicEl.volume = this.profile.fileGain;
       this.bindMusicVolumeEvents();
 
       try {

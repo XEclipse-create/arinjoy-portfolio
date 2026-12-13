@@ -32,7 +32,7 @@ Edit **`src/data/projects.ts`** for selected work (company work streams, each wi
 
 Edit **`src/data/resume.ts`** for experience, education, and skills.
 
-Place your CV at **`public/resume.pdf`** for the download link.
+Place your CV at **`public/Arinjoy_Banerjee_Resume.pdf`** for the download link; the file name is what visitors save it as.
 
 ## Build
 

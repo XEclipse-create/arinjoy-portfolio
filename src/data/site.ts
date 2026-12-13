@@ -15,7 +15,7 @@ export const site = {
     "5.5 years building developer-facing web platforms and the AI systems inside them — an LLM code assistant with automated quality evaluation, a Module Federation platform shared by five portal apps, and the MCP tooling HERE's frontend teams build with.",
   heroTicker: "agentic ai · mcp · llm · angular · module federation · here",
   year: new Date().getFullYear().toString(),
-  resumePdf: "/resume.pdf",
+  resumePdf: "/Arinjoy_Banerjee_Resume.pdf",
 };
 
 export const certificates = [
