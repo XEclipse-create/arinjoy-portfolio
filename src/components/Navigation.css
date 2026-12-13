@@ -117,6 +117,21 @@
   color: var(--accent-m);
 }
 
+.nav__overlay-hire {
+  margin-top: 2rem;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--accent-m);
+  padding: 0.85rem 1.2rem;
+}
+
+.nav__overlay-hire + .nav__overlay-email {
+  margin-top: 1.25rem;
+}
+
 .nav__overlay-email {
   margin-top: 2rem;
   font-size: 0.7rem;

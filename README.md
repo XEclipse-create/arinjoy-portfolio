@@ -24,9 +24,11 @@ Open [http://localhost:5173](http://localhost:5173).
 
 ## Customize
 
-Edit **`src/data/site.ts`** for name, email, location, quote.
+Edit **`src/data/site.ts`** for name, email, location, quote, GitHub, and the "open to" line shown in the hero and hiring snapshot.
 
-Edit **`src/data/projects.ts`** for selected work.
+Link recruiters to **`/#hire`** to skip the intro and open the hiring snapshot directly.
+
+Edit **`src/data/projects.ts`** for selected work (company work streams, each with an impact line and a case study).
 
 Edit **`src/data/resume.ts`** for experience, education, and skills.
 

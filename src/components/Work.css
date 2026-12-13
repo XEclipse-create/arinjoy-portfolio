@@ -1,5 +1,5 @@
 .work-section {
-  height: 320vh;
+  height: 380vh;
   position: relative;
 }
 
@@ -45,6 +45,7 @@
 }
 
 .work-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -77,6 +78,35 @@
   z-index: 1;
 }
 
+.work-card__impact {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  z-index: 1;
+}
+
+.work-card__impact-value {
+  font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, var(--accent-c), var(--accent-m));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.work-card__impact-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
 .work-card__meta {
   display: flex;
   justify-content: space-between;
@@ -92,6 +122,49 @@
   font-weight: 700;
   line-height: 1.1;
   text-transform: uppercase;
+}
+
+/* The title button stretches over the whole card so the card is clickable. */
+.work-card__open {
+  font: inherit;
+  text-transform: inherit;
+  text-align: left;
+  color: inherit;
+}
+
+.work-card__open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.work-card__open:focus-visible {
+  outline: none;
+}
+
+.work-card__open:focus-visible::after {
+  outline: 1px solid var(--accent-c);
+  outline-offset: 6px;
+}
+
+.work-card__arrow {
+  display: inline-block;
+  margin-left: 0.4em;
+  font-size: 0.7em;
+  color: var(--accent-c);
+  transition: transform 0.3s ease;
+}
+
+.work-card:hover .work-card__arrow {
+  transform: translateX(4px);
+}
+
+.work-card__cta {
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-c);
 }
 
 .work-card__desc {

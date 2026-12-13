@@ -6,6 +6,7 @@ import { MagneticText } from "./MagneticText";
 import { LAYOUT } from "../lib/breakpoints";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { ScrambleText } from "./ScrambleText";
+import { openHiringSnapshot } from "../lib/hiring";
 import "./Hero.css";
 
 export function Hero() {
@@ -34,6 +35,15 @@ export function Hero() {
             <span>—</span>
             <span>{site.location}</span>
           </div>
+          <button
+            type="button"
+            className="hero__open mono"
+            onClick={openHiringSnapshot}
+            data-cursor="hover"
+          >
+            <span className="hero__open-dot" aria-hidden />
+            {site.openTo}
+          </button>
 
           <h1 className="hero__title display">
             <span className="hero__line">
@@ -73,20 +83,28 @@ export function Hero() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9 }}
           >
-            <a
-              href="#playground"
+            <button
+              type="button"
               className="hero__btn hero__btn--primary mono"
+              onClick={openHiringSnapshot}
               data-cursor="hover"
               data-cursor-label="Go"
             >
-              Enter the lab
-            </a>
+              Hiring snapshot
+            </button>
             <a
               href="#work"
               className="hero__btn hero__btn--ghost mono"
               data-cursor="hover"
             >
               View work
+            </a>
+            <a
+              href="#playground"
+              className="hero__btn hero__btn--ghost mono"
+              data-cursor="hover"
+            >
+              Enter the lab
             </a>
           </motion.div>
 

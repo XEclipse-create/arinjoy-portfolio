@@ -5,6 +5,7 @@ import { LAYOUT } from "../lib/breakpoints";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { ScrambleText } from "./ScrambleText";
 import { ScrollReveal } from "./ScrollReveal";
+import { openHiringSnapshot } from "../lib/hiring";
 import "./Contact.css";
 
 export function Contact() {
@@ -17,7 +18,7 @@ export function Contact() {
     <>
         <span className="label">05 — Contact</span>
         <h2 className="contact__title display">
-          <ScrambleText text="Have a project in mind?" trigger="hover" />
+          <ScrambleText text="Hiring for frontend or AI platform roles?" trigger="hover" />
         </h2>
 
         <a
@@ -47,6 +48,26 @@ export function Contact() {
           >
             LinkedIn ↗
           </a>
+          <a
+            href={site.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mono link-hover"
+            data-cursor="hover"
+          >
+            GitHub ↗
+          </a>
+          <a href={site.resumePdf} target="_blank" rel="noopener noreferrer" className="mono link-hover" data-cursor="hover">
+            CV ↓
+          </a>
+          <button
+            type="button"
+            className="mono link-hover contact__hire"
+            onClick={openHiringSnapshot}
+            data-cursor="hover"
+          >
+            Hiring snapshot →
+          </button>
           <a
             href={`tel:${site.phone.replace(/\s/g, "")}`}
             className="mono link-hover"
