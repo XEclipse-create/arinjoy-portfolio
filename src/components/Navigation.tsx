@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { site } from "../data/site";
 import { LAYOUT } from "../lib/breakpoints";
 import { useMediaQuery } from "../hooks/useMediaQuery";
+import { openHiringSnapshot } from "../lib/hiring";
 import "./Navigation.css";
 
 const links = [
@@ -77,9 +78,13 @@ export function Navigation() {
           {menuOpen ? "Close" : "Menu"}
         </button>
       ) : (
-        <a href={`mailto:${site.email}`} className="nav__cta mono link-hover">
-          Let&apos;s talk
-        </a>
+        <button
+          type="button"
+          className="nav__cta mono link-hover"
+          onClick={openHiringSnapshot}
+        >
+          Hiring snapshot
+        </button>
       )}
     </>
   );
@@ -123,6 +128,16 @@ export function Navigation() {
                   {l.label}
                 </motion.a>
               ))}
+              <button
+                type="button"
+                className="nav__overlay-hire mono"
+                onClick={() => {
+                  closeMenu();
+                  openHiringSnapshot();
+                }}
+              >
+                Hiring snapshot →
+              </button>
               <a
                 href={`mailto:${site.email}`}
                 className="nav__overlay-email mono"

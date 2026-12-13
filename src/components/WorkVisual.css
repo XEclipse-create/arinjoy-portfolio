@@ -1,0 +1,185 @@
+.work-visual {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--mono, "JetBrains Mono", monospace);
+}
+
+.wv-grid-line {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.035);
+  stroke-width: 1;
+}
+
+.wv-panel {
+  fill: rgba(255, 255, 255, 0.025);
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+.wv-fill-c { fill: rgba(0, 240, 255, 0.22); }
+.wv-fill-m { fill: rgba(255, 45, 106, 0.3); }
+.wv-fill-muted { fill: rgba(255, 255, 255, 0.07); }
+
+.wv-tone-c { fill: var(--accent-c); opacity: 0.75; }
+.wv-tone-m { fill: var(--accent-m); opacity: 0.75; }
+.wv-tone-f { fill: var(--fg-muted); }
+
+.wv-dot-c { fill: var(--accent-c); }
+.wv-dot-m { fill: var(--accent-m); }
+
+.wv-label {
+  fill: var(--fg);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-anchor: middle;
+}
+.wv-label--lg { font-size: 13px; font-weight: 600; }
+.wv-label--left { text-anchor: start; }
+.wv-label--muted { fill: var(--fg-muted); }
+
+.wv-axis { stroke: var(--border-strong); stroke-width: 1; fill: none; }
+
+.wv-road {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.09);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.wv-road--wide { stroke-width: 14; }
+
+.wv-route {
+  fill: none;
+  stroke: var(--accent-c);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 6 6;
+  animation: wv-dash 1.6s linear infinite;
+}
+
+.wv-ping {
+  fill: none;
+  stroke: var(--accent-m);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wv-ping 2s ease-out infinite;
+}
+.wv-ping--slow { stroke: var(--accent-c); animation-duration: 3s; }
+
+/* Assistant: code lines type out, then clear. */
+.wv-type {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: wv-type 5s ease-out infinite both;
+}
+
+/* Evaluation */
+.wv-threshold {
+  stroke: var(--accent-m);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  opacity: 0.7;
+}
+.wv-bar {
+  fill: rgba(255, 255, 255, 0.06);
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: wv-grow 4s ease-out infinite both;
+}
+.wv-bar--pass { fill: rgba(0, 240, 255, 0.18); }
+.wv-score-line { fill: none; stroke: var(--accent-m); stroke-width: 1.5; }
+.wv-scan {
+  fill: var(--accent-c);
+  opacity: 0.6;
+  animation: wv-scan 4s ease-in-out infinite;
+}
+
+/* Toolkit */
+.wv-edge { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 4; }
+.wv-node { fill: #0b0f12; stroke: var(--border-strong); }
+.wv-hub { fill: rgba(0, 240, 255, 0.1); stroke: var(--accent-c); stroke-width: 1.5; }
+
+/* Federation */
+.wv-tile { animation: wv-tile 2.5s ease-in-out infinite; }
+.wv-tile-box { fill: rgba(255, 255, 255, 0.03); stroke: var(--border-strong); }
+.wv-remote {
+  fill: none;
+  stroke: var(--accent-m);
+  stroke-dasharray: 4 4;
+  animation: wv-dash 2s linear infinite;
+}
+
+/* Solutions */
+.wv-meter {
+  fill: var(--accent-c);
+  opacity: 0.55;
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: wv-meter 1.8s ease-in-out infinite alternate;
+}
+
+/* Reliability */
+.wv-beat {
+  fill: none;
+  stroke: var(--accent-c);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-dasharray: 420;
+  animation: wv-draw 3s linear infinite;
+}
+.wv-blink { animation: wv-blink 1.2s steps(2, jump-none) infinite; }
+
+/* Imagine */
+.wv-beam { fill: rgba(0, 240, 255, 0.06); }
+.wv-beam--alt { fill: rgba(255, 45, 106, 0.07); }
+.wv-heat {
+  fill: var(--accent-m);
+  opacity: 0.35;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wv-heat 2.4s ease-in-out infinite alternate;
+}
+.wv-stage { fill: rgba(255, 255, 255, 0.05); }
+
+@keyframes wv-dash { to { stroke-dashoffset: -24; } }
+@keyframes wv-ping {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(3); opacity: 0; }
+}
+@keyframes wv-type {
+  0% { transform: scaleX(0); }
+  15%, 80% { transform: scaleX(1); opacity: 1; }
+  95%, 100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes wv-grow {
+  0% { transform: scaleY(0); }
+  25%, 100% { transform: scaleY(1); }
+}
+@keyframes wv-scan {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(330px); }
+  100% { transform: translateX(0); }
+}
+@keyframes wv-tile {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+@keyframes wv-meter {
+  from { transform: scaleY(0.3); }
+  to { transform: scaleY(1); }
+}
+@keyframes wv-draw {
+  from { stroke-dashoffset: 420; }
+  to { stroke-dashoffset: -420; }
+}
+@keyframes wv-blink { 50% { opacity: 0.2; } }
+@keyframes wv-heat {
+  from { transform: scale(0.7); opacity: 0.2; }
+  to { transform: scale(1.15); opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-visual * { animation: none !important; }
+}

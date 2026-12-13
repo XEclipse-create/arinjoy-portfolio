@@ -212,3 +212,21 @@
     align-items: flex-start;
   }
 }
+
+.welcome__hire {
+  display: block;
+  margin: 1.5rem auto 0;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-c);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.35);
+  padding-bottom: 0.2rem;
+  transition: border-color 0.25s ease;
+}
+
+.welcome__hire:hover,
+.welcome__hire:focus-visible {
+  border-color: var(--accent-c);
+  outline: none;
+}

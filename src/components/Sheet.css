@@ -1,0 +1,59 @@
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483640;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(5, 5, 5, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.sheet__panel {
+  position: relative;
+  width: min(720px, 100%);
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg-elevated);
+  border-left: 1px solid var(--border-strong);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-bottom: max(3rem, env(safe-area-inset-bottom));
+}
+
+/* Stays pinned while the panel scrolls: on phones it is the only way out. */
+.sheet__close {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: block;
+  margin: 0 calc(-1 * clamp(1.5rem, 4vw, 3rem) + 1rem) 1rem auto;
+  background: var(--bg-elevated);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.sheet__close:hover,
+.sheet__close:focus-visible {
+  border-color: var(--accent-c);
+  color: var(--accent-c);
+  outline: none;
+}
+
+/* Floating controls would sit on top of the panel. */
+body.sheet-open .warp-controls,
+body.sheet-open .sound-toggle {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .sheet__panel {
+    border-left: none;
+  }
+}

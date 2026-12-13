@@ -74,3 +74,9 @@
   text-transform: uppercase;
   color: var(--fg-muted);
 }
+
+.contact__hire {
+  text-transform: inherit;
+  letter-spacing: inherit;
+  color: var(--accent-c);
+}

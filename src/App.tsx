@@ -16,6 +16,7 @@ import { VisitorGallery } from "./components/VisitorGallery";
 import { Experience } from "./components/Experience";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
+import { HiringSnapshot } from "./components/HiringSnapshot";
 import { WarpControls } from "./components/WarpControls";
 import { SoundToggle } from "./components/SoundToggle";
 import { BreakpointSync } from "./components/BreakpointSync";
@@ -29,6 +30,7 @@ import {
   needsCardOnboarding,
 } from "./lib/visitorStore";
 import { getSoundPref } from "./lib/soundPrefs";
+import { isHireLink, onOpenHiringSnapshot } from "./lib/hiring";
 import { LAYOUT } from "./lib/breakpoints";
 import "./styles/warp-text.css";
 import "./styles/volume-glitch.css";
@@ -38,7 +40,13 @@ type AppPhase = "loading" | "welcome" | "onboarding" | "portfolio";
 
 function PortfolioInner() {
   const returning = hasCustomCard();
-  const [phase, setPhase] = useState<AppPhase>("loading");
+  // A #hire link (e.g. from a job application) skips the intro and opens the snapshot.
+  const [hireLink] = useState(isHireLink);
+  const [phase, setPhase] = useState<AppPhase>(() =>
+    hireLink ? "portfolio" : "loading"
+  );
+  const [snapshotOpen, setSnapshotOpen] = useState(hireLink);
+  const closeSnapshot = useCallback(() => setSnapshotOpen(false), []);
   const { applyPref, setEnabled } = useSound();
   const belowLaptop = useMediaQuery(LAYOUT.belowLaptop);
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
@@ -71,6 +79,14 @@ function PortfolioInner() {
   }, []);
 
   useEffect(() => {
+    if (!hireLink) return;
+    ensureGuestCard();
+    restoreSoundPref();
+  }, [hireLink, restoreSoundPref]);
+
+  useEffect(() => onOpenHiringSnapshot(() => setSnapshotOpen(true)), []);
+
+  useEffect(() => {
     const openOnboarding = () => {
       if (!needsCardOnboarding()) return;
       setPhase("onboarding");
@@ -95,6 +111,12 @@ function PortfolioInner() {
     }
     ensureGuestCard();
     enterPortfolio();
+  };
+
+  const handleHire = () => {
+    if (!hasCustomCard()) ensureGuestCard();
+    enterPortfolio();
+    setSnapshotOpen(true);
   };
 
   const handleSkipOnboarding = () => {
@@ -124,6 +146,7 @@ function PortfolioInner() {
             returning={hasCustomCard()}
             onExplore={handleExplore}
             onSkip={hasCustomCard() ? undefined : handleSkipIntro}
+            onHire={handleHire}
           />
         )}
         {phase === "onboarding" && (
@@ -152,6 +175,7 @@ function PortfolioInner() {
           </div>
           <SoundToggle />
           <WarpControls />
+          <HiringSnapshot open={snapshotOpen} onClose={closeSnapshot} />
         </>
       )}
     </>

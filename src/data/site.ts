@@ -1,16 +1,19 @@
 export const site = {
   name: "Arinjoy Banerjee",
   role: "Software Development Engineer II",
-  title: "Software Engineering Leader",
   location: "Mumbai, India",
   email: "arinjoyemail@gmail.com",
   phone: "+91 8697517797",
-  linkedin: "https://www.linkedin.com/in/arinjoybanerjee",
+  linkedin: "https://www.linkedin.com/in/arinjoy-banerjee",
+  github: "https://github.com/XEclipse-create",
+  headline: "Frontend platform & AI engineer",
+  /** Shown in the hero badge and the hiring snapshot. Edit to match what you're looking for. */
+  openTo: "Open to SDE II / Senior roles in frontend platform & applied AI",
   quote:
     "discoveries are out there, waiting to be made. Why not by you?",
   summary:
-    "5.5 years designing and delivering intelligent, scalable web platforms — architecting AI-integrated systems, leading cross-functional engineering, and embedding AI into product experiences.",
-  heroTicker: "agentic ai · angular · react · llm · nx · here",
+    "5.5 years building developer-facing web platforms and the AI systems inside them — an LLM code assistant with automated quality evaluation, a Module Federation platform shared by five portal apps, and the MCP tooling HERE's frontend teams build with.",
+  heroTicker: "agentic ai · mcp · llm · angular · module federation · here",
   year: new Date().getFullYear().toString(),
   resumePdf: "/resume.pdf",
 };

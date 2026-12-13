@@ -10,11 +10,13 @@ type WelcomeGateProps = {
   returning?: boolean;
   onExplore: () => void;
   onSkip?: () => void;
+  /** Skips the intro and opens the hiring snapshot. */
+  onHire: () => void;
 };
 
 const SPARKLES = ["⊹", "࣪", "˖", "⋆", ".˚", "˚", ".⋆"];
 
-export function WelcomeGate({ returning, onExplore, onSkip }: WelcomeGateProps) {
+export function WelcomeGate({ returning, onExplore, onSkip, onHire }: WelcomeGateProps) {
   const time = useClock();
   const { applyPref } = useSound();
   const [sound, setSound] = useState<SoundPref>(() => getSoundPref() ?? "off");
@@ -111,6 +113,13 @@ export function WelcomeGate({ returning, onExplore, onSkip }: WelcomeGateProps) 
             Skip creates a <strong>Guest</strong> pass and jumps straight in.
           </p>
         )}
+        <button
+          type="button"
+          className="welcome__hire mono"
+          onClick={() => proceed(onHire)}
+        >
+          Hiring? Get the 30-second summary →
+        </button>
       </div>
 
       <footer className="welcome__footer">
