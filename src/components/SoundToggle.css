@@ -1,6 +1,7 @@
+/* Sits below the nav bar so it never covers the nav's right-hand button. */
 .sound-toggle {
   position: fixed;
-  top: max(1rem, env(safe-area-inset-top));
+  top: max(4.5rem, calc(env(safe-area-inset-top) + 3.5rem));
   right: max(var(--pad), env(safe-area-inset-right));
   z-index: 910;
   display: flex;
@@ -62,12 +63,5 @@
   }
   50% {
     height: 12px;
-  }
-}
-
-/* Below Laptop (1023px) */
-@media (max-width: 1023px) {
-  .sound-toggle {
-    top: max(4.5rem, calc(env(safe-area-inset-top) + 3.5rem));
   }
 }
