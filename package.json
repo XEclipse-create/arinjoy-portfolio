@@ -8,13 +8,18 @@
     "generate:audio": "node scripts/generate-audio.mjs",
     "build": "node scripts/generate-audio.mjs && tsc -b && vite build",
     "lint": "eslint .",
+    "test": "node --test server/*.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "@tensorpass/aiconnect": "^0.1.30",
+    "@tensorpass/aiconnect-react": "^0.1.30",
     "framer-motion": "^12.40.0",
     "lenis": "^1.3.23",
     "react": "^19.2.6",
-    "react-dom": "^19.2.6"
+    "react-dom": "^19.2.6",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

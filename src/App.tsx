@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { WarpProvider } from "./context/WarpContext";
 import { SoundProvider, useSound } from "./context/SoundContext";
@@ -35,6 +35,12 @@ import { LAYOUT } from "./lib/breakpoints";
 import "./styles/warp-text.css";
 import "./styles/volume-glitch.css";
 import "./components/Hero.css";
+
+// Without a site key visitors must connect their own AI account to ask anything, so production leaves the chat out.
+const PortfolioChat =
+  import.meta.env.DEV || import.meta.env.VITE_TENSORPASS_SITE_KEY
+    ? lazy(() => import("./chat/PortfolioChat"))
+    : null;
 
 type AppPhase = "loading" | "welcome" | "onboarding" | "portfolio";
 
@@ -176,6 +182,11 @@ function PortfolioInner() {
           <SoundToggle />
           <WarpControls />
           <HiringSnapshot open={snapshotOpen} onClose={closeSnapshot} />
+          {PortfolioChat && (
+            <Suspense fallback={null}>
+              <PortfolioChat />
+            </Suspense>
+          )}
         </>
       )}
     </>

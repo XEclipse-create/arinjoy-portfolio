@@ -1,0 +1,13 @@
+html[data-aic-theme="dark"] {
+  --aic-font: var(--sans);
+  --aic-mono: var(--mono);
+  --aic-ink: var(--fg);
+  --aic-muted: #9a9a95;
+  --aic-surface: var(--bg-elevated);
+  --aic-ground: var(--bg);
+  --aic-border: rgba(255, 255, 255, 0.18);
+  --aic-accent: var(--accent-c);
+  --aic-accent-ink: var(--bg);
+  --aic-focus: var(--accent-c);
+  --aic-radius: 12px;
+}
