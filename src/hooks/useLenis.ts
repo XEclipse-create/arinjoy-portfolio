@@ -22,6 +22,8 @@ export function useLenis(enabled = true) {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       syncTouch: false,
+      // The chat scrolls its own conversation.
+      prevent: (node) => node.classList.contains("aic-popup"),
     });
 
     let frame: number;

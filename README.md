@@ -34,6 +34,15 @@ Edit **`src/data/resume.ts`** for experience, education, and skills.
 
 Place your CV at **`public/Arinjoy_Banerjee_Resume.pdf`** for the download link; the file name is what visitors save it as.
 
+## Chat
+
+The "Ask about Arinjoy" button opens an [AI Connect](https://github.com/tensorpass/aiconnect) chat. It answers from a read-only MCP server at `/api/mcp`, which serves the data in `src/data`, so edits there reach the chat too.
+
+- **`server/mcp.ts`** defines the tools. `npm run dev` and `npm run preview` serve them, and `api/mcp.ts` serves them on Vercel.
+- **`src/chat/`** holds the chat, its instructions and its theme.
+- Copy `.env.example` to `.env.local` and set `VITE_TENSORPASS_SITE_KEY`, and set it in the host's environment too. A production build without the key leaves the chat out.
+- `npm test` runs the chat's MCP client against the server.
+
 ## Build
 
 ```bash
@@ -41,4 +50,4 @@ npm run build
 npm run preview
 ```
 
-Deploy the `dist/` folder to Vercel, Netlify, or any static host.
+Deploy to Vercel, which also runs `api/mcp.ts`. Another static host can serve `dist/`, but the chat needs something there to answer `/api/mcp`.
